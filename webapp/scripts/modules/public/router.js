@@ -71,8 +71,27 @@ export function showStoriesPage() {
     $('.stories').addClass('expanded');
 }
 
+let aboutPageLoaded = false;
+
+export function loadAboutPage() {
+    const $about = $('.about-page');
+    if (!aboutPageLoaded && $about.length && !$about.children().length && typeof fetch === 'function') {
+        aboutPageLoaded = true;
+        fetch('about.html?v=20261203_1732')
+            .then(res => (res && res.ok ? res.text() : ''))
+            .then(html => {
+                if (html) $about.html(html);
+                else aboutPageLoaded = false;
+            })
+            .catch(() => {
+                aboutPageLoaded = false;
+            });
+    }
+}
+
 export function showAboutPage() {
     $('.home .featured').removeClass('hidden').addClass('collapsed');
+    loadAboutPage();
 }
 
 export function clearExploreMenu() {
@@ -307,6 +326,10 @@ function updatePageUI(page) {
         elementsToAnimate.removeClass('fadein');
         void elementsToAnimate[0].offsetWidth; // trigger reflow
         elementsToAnimate.addClass('fadein');
+    }
+
+    if (page === Constants.ABOUT) {
+        loadAboutPage();
     }
 
     // Handle Featured Section
