@@ -843,12 +843,8 @@ function bindSubTableEvents($tab) {
         renderStoriesSheet();
     });
 
-    $tab.find('.story-file-upload').on('change', async function () {
-        const storyIdx = $(this).data('story-idx');
-        const imgIdx = $(this).data('img-idx');
-        const file = this.files && this.files[0];
+    async function uploadStoryImageFile(storyIdx, imgIdx, file) {
         if (!file) return;
-
         const storagePath = `images/story-${Math.floor(Date.now() / 1000)}-${file.name}`;
         showToast(`Uploading ${file.name}...`, 'info');
         showLoader('upload-story-img', `Uploading ${file.name}...`);
@@ -863,6 +859,36 @@ function bindSubTableEvents($tab) {
         } finally {
             hideLoader('upload-story-img');
         }
+    }
+
+    $tab.find('.story-file-upload').on('change', async function () {
+        const storyIdx = $(this).data('story-idx');
+        const imgIdx = $(this).data('img-idx');
+        const file = this.files && this.files[0];
+        await uploadStoryImageFile(storyIdx, imgIdx, file);
+    });
+
+    $tab.find('.story-file-upload').closest('tr').on('dragover', function (e) {
+        const dt = e.originalEvent && e.originalEvent.dataTransfer;
+        const types = dt && dt.types;
+        const hasFiles = types && (typeof types.includes === 'function' ? types.includes('Files') : Array.from(types).includes('Files'));
+        if (!hasFiles) return;
+        e.preventDefault();
+        if (dt) dt.dropEffect = 'copy';
+        $(this).addClass('drag-over-file');
+    }).on('dragleave', function (e) {
+        if (e.relatedTarget && this.contains(e.relatedTarget)) return;
+        $(this).removeClass('drag-over-file');
+    }).on('drop', async function (e) {
+        const dt = e.originalEvent && e.originalEvent.dataTransfer;
+        const droppedFiles = dt && dt.files ? Array.from(dt.files) : [];
+        const imageFile = droppedFiles.find(f => f && ((f.type && f.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif)$/i.test(f.name || '')));
+        if (!imageFile) return;
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).removeClass('drag-over-file');
+        const $input = $(this).find('.story-file-upload');
+        await uploadStoryImageFile($input.data('story-idx'), $input.data('img-idx'), imageFile);
     });
 
     // Story HTML source input

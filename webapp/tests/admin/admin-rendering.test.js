@@ -854,6 +854,29 @@ describe('Admin Rendering - Readonly Operations', () => {
             expect(cropper.openCropper).toHaveBeenCalledWith(file, expect.any(Function));
             expect(AdminData.uploadMedia).toHaveBeenCalledWith('sight1', [file], [file]);
         });
+
+        it('should handle drag and drop of image files directly onto .media-container', async () => {
+            const cropper = await import('../../scripts/modules/cropper.js');
+            AdminData.uploadMedia.mockClear();
+            cropper.openCropper.mockClear();
+
+            const file = new File(['dummy content'], 'media-cell.jpg', { type: 'image/jpeg' });
+            const dropEvent = $.Event('drop', {
+                originalEvent: {
+                    preventDefault: () => {},
+                    stopPropagation: () => {},
+                    dataTransfer: {
+                        files: [file],
+                        getData: () => ''
+                    }
+                }
+            });
+
+            $('#sight1 .media-container').trigger(dropEvent);
+
+            expect(cropper.openCropper).toHaveBeenCalledWith(file, expect.any(Function));
+            expect(AdminData.uploadMedia).toHaveBeenCalledWith('sight1', [file], [file]);
+        });
     });
 
     describe('setupUpdateSpeciesForm event handlers (eBird API integration)', () => {

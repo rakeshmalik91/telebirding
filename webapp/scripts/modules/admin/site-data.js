@@ -360,11 +360,8 @@ function renderFeaturedSheet($container) {
         }, 50);
     });
 
-    $container.find('.featured-file-upload').on('change', async function () {
-        const idx = $(this).data('index');
-        const file = this.files && this.files[0];
+    async function uploadFeaturedImageFile(idx, file) {
         if (!file) return;
-
         const storagePath = `featured-images/${file.name}`;
         showToast(`Uploading ${file.name}...`, 'info');
         showLoader('upload-featured', `Uploading ${file.name}...`);
@@ -379,6 +376,34 @@ function renderFeaturedSheet($container) {
         } finally {
             hideLoader('upload-featured');
         }
+    }
+
+    $container.find('.featured-file-upload').on('change', async function () {
+        const idx = $(this).data('index');
+        const file = this.files && this.files[0];
+        await uploadFeaturedImageFile(idx, file);
+    });
+
+    $container.find('.draggable-featured-row').on('dragover', function (e) {
+        const dt = e.originalEvent && e.originalEvent.dataTransfer;
+        const types = dt && dt.types;
+        const hasFiles = types && (typeof types.includes === 'function' ? types.includes('Files') : Array.from(types).includes('Files'));
+        if (!hasFiles) return;
+        e.preventDefault();
+        if (dt) dt.dropEffect = 'copy';
+        $(this).addClass('drag-over-file');
+    }).on('dragleave', function (e) {
+        if (e.relatedTarget && this.contains(e.relatedTarget)) return;
+        $(this).removeClass('drag-over-file');
+    }).on('drop', async function (e) {
+        const dt = e.originalEvent && e.originalEvent.dataTransfer;
+        const droppedFiles = dt && dt.files ? Array.from(dt.files) : [];
+        const imageFile = droppedFiles.find(f => f && ((f.type && f.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif)$/i.test(f.name || '')));
+        if (!imageFile) return;
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).removeClass('drag-over-file');
+        await uploadFeaturedImageFile($(this).data('index'), imageFile);
     });
 
     $container.find('.preview-image-click').click(function () {

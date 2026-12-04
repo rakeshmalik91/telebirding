@@ -916,12 +916,29 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
             $(this).css('opacity', '1');
             $("tr").removeClass('drag-over-top drag-over-bottom');
         });
+        function hasDraggedFiles(dt) {
+            const types = dt && dt.types;
+            return !!(types && (typeof types.includes === 'function' ? types.includes('Files') : Array.from(types).includes('Files')));
+        }
+
+        function extractDroppedMediaFiles(dt) {
+            if (!dt) return [];
+            let droppedFiles = dt.files ? Array.from(dt.files) : [];
+            if (droppedFiles.length === 0 && dt.items) {
+                droppedFiles = Array.from(dt.items)
+                    .filter(item => item && item.kind === 'file')
+                    .map(item => item.getAsFile())
+                    .filter(Boolean);
+            }
+            return droppedFiles.filter(f =>
+                f && ((f.type && /^(image|video)\//.test(f.type)) || /\.(jpe?g|png|webp|gif|mp4|mov|webm)$/i.test(f.name || ''))
+            );
+        }
+
         sightingRow.on('dragover', function (e) {
             e.preventDefault();
             const dt = e.originalEvent && e.originalEvent.dataTransfer;
-            const types = dt && dt.types;
-            const hasFiles = types && (typeof types.includes === 'function' ? types.includes('Files') : Array.from(types).includes('Files'));
-            if (hasFiles) {
+            if (hasDraggedFiles(dt)) {
                 if (dt) dt.dropEffect = 'copy';
                 $(this).removeClass('drag-over-top drag-over-bottom').addClass('drag-over-file');
                 return;
@@ -936,18 +953,16 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
             }
         });
         sightingRow.on('dragleave', function (e) {
+            if (e.relatedTarget && this.contains(e.relatedTarget)) return;
             $(this).removeClass('drag-over-top drag-over-bottom drag-over-file');
         });
         sightingRow.on('drop', function (e) {
             e.preventDefault();
             $(this).removeClass('drag-over-top drag-over-bottom drag-over-file');
             const dt = e.originalEvent && e.originalEvent.dataTransfer;
-            const droppedFiles = dt && dt.files;
-            if (droppedFiles && droppedFiles.length > 0) {
+            const mediaFiles = extractDroppedMediaFiles(dt);
+            if (mediaFiles.length > 0) {
                 e.stopPropagation();
-                const mediaFiles = Array.from(droppedFiles).filter(f =>
-                    f && ((f.type && /^(image|video)\//.test(f.type)) || /\.(jpe?g|png|webp|mp4)$/i.test(f.name || ''))
-                );
                 handleMediaFilesUpload(sighting.key, mediaFiles);
                 return;
             }
@@ -1100,7 +1115,13 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
         }).on('dragover', function (e) {
             e.preventDefault();
             e.stopPropagation();
-            e.originalEvent.dataTransfer.dropEffect = 'move';
+            const dt = e.originalEvent && e.originalEvent.dataTransfer;
+            if (hasDraggedFiles(dt)) {
+                if (dt) dt.dropEffect = 'copy';
+                sightingRow.addClass('drag-over-file');
+                return;
+            }
+            if (dt) dt.dropEffect = 'move';
             let bounding = this.getBoundingClientRect();
             let offset = bounding.x + (bounding.width / 2);
             if (e.originalEvent.clientX > offset) {
@@ -1115,7 +1136,14 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
             e.preventDefault();
             e.stopPropagation();
             $(this).removeClass('drag-over-left drag-over-right');
-            let draggedData = e.originalEvent.dataTransfer.getData('text/plain');
+            sightingRow.removeClass('drag-over-top drag-over-bottom drag-over-file');
+            const dt = e.originalEvent && e.originalEvent.dataTransfer;
+            const mediaFiles = extractDroppedMediaFiles(dt);
+            if (mediaFiles.length > 0) {
+                handleMediaFilesUpload(sighting.key, mediaFiles);
+                return;
+            }
+            let draggedData = dt ? dt.getData('text/plain') : '';
             let dragged;
             try {
                 dragged = JSON.parse(draggedData);
@@ -1134,17 +1162,33 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
         sightingRow.find(".media-container").on('dragover', function (e) {
             e.preventDefault();
             e.stopPropagation();
-            e.originalEvent.dataTransfer.dropEffect = 'move';
+            const dt = e.originalEvent && e.originalEvent.dataTransfer;
+            if (hasDraggedFiles(dt)) {
+                if (dt) dt.dropEffect = 'copy';
+                sightingRow.addClass('drag-over-file');
+                $(this).css('border-color', '#38bdf8');
+                return;
+            }
+            if (dt) dt.dropEffect = 'move';
             $(this).css('border-color', '#38bdf8');
         }).on('dragleave', function (e) {
             e.stopPropagation();
+            if (e.relatedTarget && this.contains(e.relatedTarget)) return;
             $(this).css('border-color', 'transparent');
+            sightingRow.removeClass('drag-over-file');
         }).on('drop', function (e) {
             e.preventDefault();
             e.stopPropagation();
             $(this).css('border-color', 'transparent');
+            sightingRow.removeClass('drag-over-top drag-over-bottom drag-over-file');
+            const dt = e.originalEvent && e.originalEvent.dataTransfer;
+            const mediaFiles = extractDroppedMediaFiles(dt);
+            if (mediaFiles.length > 0) {
+                handleMediaFilesUpload(sighting.key, mediaFiles);
+                return;
+            }
             if ($(e.target).closest('.thumbnail').length > 0) return; // Handled by thumbnail drop
-            let draggedData = e.originalEvent.dataTransfer.getData('text/plain');
+            let draggedData = dt ? dt.getData('text/plain') : '';
             let dragged;
             try {
                 dragged = JSON.parse(draggedData);
