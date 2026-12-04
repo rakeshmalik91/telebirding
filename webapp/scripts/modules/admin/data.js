@@ -547,6 +547,10 @@ function readFileAsArrayBuffer(file) {
 
 async function getSightingDateFromExif(file) {
     if (!file || !/^image\//i.test(file.type || '')) return null;
+    if (file.exifTags) {
+        const preExtractedDate = getDateFromExifTags(file.exifTags);
+        if (preExtractedDate) return preExtractedDate;
+    }
     if (typeof EXIF === 'undefined') return null;
 
     // Prefer parsing the original uploaded File bytes. Do this before any

@@ -17,6 +17,7 @@ import { geoService, lookupLocation, setGeoProvider } from '../geo-service.js';
 import { showToast, customAlert } from './ui.js';
 
 import { openCropper, cropImageWithRatios } from '../cropper.js';
+import { isArwFile, convertArwToJpg } from '../arw-converter.js';
 
 export function getValue(sighting, prop) {
     return sighting[prop] ? sighting[prop] : '';
@@ -840,7 +841,7 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
             row += "</div>";
         });
         row += "<button type='button' class='upload-button' title='Add media'>+</button>";
-        row += "<input class='upload' type='file' accept='.jpg,.mp4' multiple hidden/>";
+        row += "<input class='upload' type='file' accept='.jpg,.jpeg,.arw,.mp4' multiple hidden/>";
         row += "</div></td>";
 
         row += "<td class='place-fields'>";
@@ -931,7 +932,7 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
                     .filter(Boolean);
             }
             return droppedFiles.filter(f =>
-                f && ((f.type && /^(image|video)\//.test(f.type)) || /\.(jpe?g|png|webp|gif|mp4|mov|webm)$/i.test(f.name || ''))
+                f && ((f.type && /^(image|video)\//.test(f.type)) || /\.(jpe?g|png|webp|gif|arw|mp4|mov|webm)$/i.test(f.name || ''))
             );
         }
 
@@ -976,9 +977,20 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
             }
         });
 
-        function handleMediaFilesUpload(sightingKey, fileList) {
+        async function handleMediaFilesUpload(sightingKey, fileList) {
             if (!fileList || fileList.length === 0) return;
-            const allFiles = Array.from(fileList);
+            let allFiles = Array.from(fileList);
+            if (allFiles.some(isArwFile)) {
+                showLoader('convert-arw', 'Converting ARW to JPG...');
+                try {
+                    allFiles = await Promise.all(allFiles.map(f => (isArwFile(f) ? convertArwToJpg(f) : f)));
+                } catch (err) {
+                    customAlert(err?.message || 'Failed to convert ARW file to JPG.');
+                    return;
+                } finally {
+                    hideLoader('convert-arw');
+                }
+            }
             const imageFiles = allFiles.filter(f => f && f.type && f.type.match(/image.*/));
             const otherFiles = allFiles.filter(f => f && (!f.type || !f.type.match(/image.*/)));
             if (imageFiles.length > 0) {
