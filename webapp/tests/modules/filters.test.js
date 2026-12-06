@@ -6,7 +6,7 @@ import Util from '../../scripts/modules/util.js';
 import Constants from '../../scripts/modules/constants.js';
 
 vi.mock('../../scripts/modules/public/autocomplete.js', () => ({
-    Autocomplete: vi.fn().mockImplementation((el, list, callback) => {
+    Autocomplete: vi.fn().mockImplementation(function (el, list, callback) {
         const type = $(el).data('value');
         window.callbackCaptor = window.callbackCaptor || {};
         window.callbackCaptor[type] = callback;

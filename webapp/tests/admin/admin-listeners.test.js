@@ -291,6 +291,11 @@ describe('Admin Listeners Module', () => {
         });
 
         it('should delete current media via delete button or Delete key and advance preview', () => {
+            const fadeOutSpy = vi.spyOn($.fn, 'fadeOut').mockImplementation(function (_dur, cb) {
+                this.hide();
+                if (typeof cb === 'function') cb.call(this[0]);
+                return this;
+            });
             AdminData.deleteMedia.mockImplementation((_key, _src, _skip, onDeleted) => {
                 if (typeof onDeleted === 'function') onDeleted();
             });
@@ -310,16 +315,21 @@ describe('Admin Listeners Module', () => {
 
             // Delete last remaining media -> closes popup
             $(document).trigger($.Event('keydown', { key: 'Delete' }));
-            vi.runAllTimers();
+            fadeOutSpy.mockRestore();
             expect($('#media-popup').css('display')).toBe('none');
         });
 
         it('should close media popup on Escape', () => {
+            const fadeOutSpy = vi.spyOn($.fn, 'fadeOut').mockImplementation(function (_dur, cb) {
+                this.hide();
+                if (typeof cb === 'function') cb.call(this[0]);
+                return this;
+            });
             $('.thumbnail').eq(0).trigger('click');
             expect($('#media-popup').css('display')).not.toBe('none');
 
             $(document).trigger($.Event('keydown', { key: 'Escape' }));
-            vi.runAllTimers();
+            fadeOutSpy.mockRestore();
             expect($('#media-popup').css('display')).toBe('none');
         });
     });

@@ -105,7 +105,7 @@
             "city": "Nuwara Eliya",
             "state": "Central Province",
             "country": "Sri Lanka",
-            "time_of_day": "Dawn",
+            "time_of_day": "Day",
             "weather": "Foggy",
             "media": [
                 {
@@ -1034,6 +1034,27 @@
             "rating": "4",
             "gender": "M",
             "trip_id": "sri-lanka-2026"
+        },
+        {
+            "key": "s1795917313",
+            "species": "common-sandpiper",
+            "date": "18-11-2026",
+            "city": "Udawalawe",
+            "state": "Uva Province",
+            "country": "Sri Lanka",
+            "time_of_day": "Day",
+            "weather": "Foggy",
+            "trip_id": "sri-lanka-2026",
+            "hidden": true,
+            "media": [
+                {
+                    "src": "images/common-sandpiper-1795917338.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
         },
         {
             "key": "s1795697252",
@@ -3381,7 +3402,7 @@
         },
         {
             "key": "s1794131683",
-            "species": "rufous-backed-redstart",
+            "species": "blue-fronted-redstart",
             "date": "08-11-2026",
             "city": "Ganderbal",
             "state": "Jammu & Kashmir",
@@ -3391,7 +3412,7 @@
             "weather": "Sunny",
             "media": [
                 {
-                    "src": "images/rufous-backed-redstart-1794131716.jpg",
+                    "src": "images/blue-fronted-redstart-1794131716.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
@@ -3440,6 +3461,32 @@
             ],
             "rating": "1",
             "trip_id": "kashmir-2026"
+        },
+        {
+            "key": "s1796383776",
+            "date": "07-11-2026",
+            "city": "Srinagar",
+            "state": "Jammu & Kashmir",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "kashmir-2026",
+            "species": "himalayan-bulbul",
+            "rating": "3",
+            "media": [
+                {
+                    "src": "images/himalayan-bulbul-1796385439.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/himalayan-bulbul-1796385567.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ]
         },
         {
             "key": "s1794047577",
@@ -3706,6 +3753,26 @@
             "rating": "3",
             "place": "Pampore",
             "trip_id": "kashmir-2026"
+        },
+        {
+            "key": "s1795866074",
+            "species": "pied-kingfisher",
+            "date": "22-10-2026",
+            "place": "Dal Lake",
+            "city": "Srinagar",
+            "state": "Jammu & Kashmir",
+            "country": "India",
+            "time_of_day": "Day",
+            "trip_id": "kashmir-2026",
+            "media": [
+                {
+                    "src": "images/pied-kingfisher-1795866102.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
         },
         {
             "key": "s1794371974",
@@ -4457,6 +4524,12 @@
             "media": [
                 {
                     "src": "images/brown-dipper-1792234098.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/brown-dipper-1795851448.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }

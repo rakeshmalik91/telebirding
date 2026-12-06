@@ -351,7 +351,7 @@ describe('Util.readTextFile', () => {
             status: '200',
             responseText: '{"key":"value"}'
         };
-        vi.stubGlobal('XMLHttpRequest', vi.fn(() => mockXHR));
+        vi.stubGlobal('XMLHttpRequest', vi.fn(function () { return mockXHR; }));
 
         Util.clearFileCache();
         const callback = vi.fn();
@@ -389,7 +389,7 @@ describe('Util.readJSONFile', () => {
             status: '200',
             responseText: '{"a":1}'
         };
-        vi.stubGlobal('XMLHttpRequest', vi.fn(() => mockXHR));
+        vi.stubGlobal('XMLHttpRequest', vi.fn(function () { return mockXHR; }));
 
         Util.clearFileCache();
         const callback = vi.fn();
@@ -542,15 +542,17 @@ describe('Util.resizeImage', () => {
         vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/jpeg;base64,/9j/4AAQ');
 
         // Mock FileReader
-        global.FileReader = vi.fn().mockImplementation(() => ({
-            readAsDataURL: vi.fn().mockImplementation(function(file) {
-                this.onload({ target: { result: 'data:image/png;base64,mock' } });
-            }),
-            onload: null
-        }));
+        global.FileReader = vi.fn().mockImplementation(function () {
+            return {
+                readAsDataURL: vi.fn().mockImplementation(function(file) {
+                    this.onload({ target: { result: 'data:image/png;base64,mock' } });
+                }),
+                onload: null
+            };
+        });
 
         // Mock Image
-        global.Image = vi.fn().mockImplementation(() => {
+        global.Image = vi.fn().mockImplementation(function () {
             const img = {
                 onload: null,
                 _src: '',
@@ -601,7 +603,7 @@ describe('Util.resizeImage', () => {
 
     it('should return original image blob if size is within bounds and square without watermark', async () => {
         const originalImage = global.Image;
-        global.Image = vi.fn().mockImplementation(() => {
+        global.Image = vi.fn().mockImplementation(function () {
             const img = {
                 onload: null,
                 _src: '',
@@ -628,7 +630,7 @@ describe('Util.resizeImage', () => {
 
     it('should handle portrait images (height > width)', async () => {
         const originalImage = global.Image;
-        global.Image = vi.fn().mockImplementation(() => {
+        global.Image = vi.fn().mockImplementation(function () {
             const img = {
                 onload: null,
                 _src: '',

@@ -1,6 +1,51 @@
 {
     "stories": [
         {
+            "title": "Sri Lanka",
+            "date": "November 2026",
+            "youtubeVideoId": "r07elh_J3jw",
+            "storyHtml": "<p>A 8 day long Sri Lanka birding trip to Sinharaja, Udawalawe & Horton Plains</p>",
+            "itineraryExpanded": true,
+            "itinerary": [
+                {
+                    "date": "13/11/2026",
+                    "activity": "Flight to Colombo"
+                },
+                {
+                    "date": "14 - 15/11/2026",
+                    "activity": "Stay at Martin's Lodge, Birding at Sinharaja National Park"
+                },
+                {
+                    "date": "16 - 17/11/2026",
+                    "activity": "Birding at Lower Sinharaja"
+                },
+                {
+                    "date": "18/11/2026",
+                    "activity": "Sinharaja to Udawalawe, Birding around resort"
+                },
+                {
+                    "date": "19/11/2026",
+                    "activity": "Safari at Udawalawe, Travel Udawalawe to Nuwara Eliya, Birding at Victoria Park on way"
+                },
+                {
+                    "date": "20/11/2026",
+                    "activity": "Birding at Horton Plains National Park"
+                },
+                {
+                    "date": "21/11/2026",
+                    "activity": "Early Morning Birding at Nuwara Eliya, Travel Nuwara Eliya to Colombo, Flight from Colombo at Night"
+                }
+            ],
+            "sightings": [
+                {
+                    "text": "Sightings",
+                    "params": {
+                        "trip_id": "sri-lanka-2026"
+                    }
+                }
+            ]
+        },
+        {
             "title": "Andaman & Nicobar Islands",
             "date": "February - March 2026",
             "youtubeVideoId": "bqlvur3NTds",

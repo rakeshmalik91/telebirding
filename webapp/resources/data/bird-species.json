@@ -1102,11 +1102,14 @@
             "tags": [
                 "Flameback",
                 "Goldback",
+                "Goldenback",
+                "Lesser Flameback",
+                "Lesser Goldenback",
                 "Woodpecker"
             ],
             "family": "Woodpeckers",
-            "ebird_code": "bkrfla1",
-            "latin_name": "dinopium benghalense"
+            "latin_name": "dinopium benghalense",
+            "ebird_code": "bkrfla1"
         },
         "black-stork": {
             "key": "black-stork",
@@ -2369,11 +2372,12 @@
             "key": "common-kingfisher",
             "name": "Common Kingfisher",
             "tags": [
-                "Kingfisher"
+                "Kingfisher",
+                "Small Blue Kingfisher"
             ],
             "family": "Kingfishers",
-            "ebird_code": "comkin1",
-            "latin_name": "alcedo atthis"
+            "latin_name": "alcedo atthis",
+            "ebird_code": "comkin1"
         },
         "common-merganser": {
             "key": "common-merganser",
@@ -3684,11 +3688,12 @@
             "tags": [
                 "Flameback",
                 "Goldback",
+                "Goldenback",
                 "Woodpecker"
             ],
             "family": "Woodpeckers",
-            "ebird_code": "grefla1",
-            "latin_name": "chrysocolaptes guttacristatus"
+            "latin_name": "chrysocolaptes guttacristatus",
+            "ebird_code": "grefla1"
         },
         "greater-flamingo": {
             "key": "greater-flamingo",
@@ -4615,12 +4620,14 @@
             "name": "Indian Cormorant",
             "tags": [
                 "Cormorant",
+                "Indian Shag",
+                "Shag",
                 "Wader",
                 "Wading Bird"
             ],
             "family": "Cormorants and Shags",
-            "ebird_code": "indcor1",
-            "latin_name": "phalacrocorax fuscicollis"
+            "latin_name": "phalacrocorax fuscicollis",
+            "ebird_code": "indcor1"
         },
         "indian-courser": {
             "key": "indian-courser",
@@ -5334,8 +5341,8 @@
                 "Wading Bird"
             ],
             "family": "Cormorants and Shags",
-            "ebird_code": "litcor1",
-            "latin_name": "microcarbo niger"
+            "latin_name": "microcarbo niger",
+            "ebird_code": "litcor1"
         },
         "little-egret": {
             "key": "little-egret",
@@ -6623,6 +6630,16 @@
             "family": "Cisticolas and Allies",
             "ebird_code": "plapri1",
             "latin_name": "prinia inornata"
+        },
+        "plaintive-cuckoo": {
+            "key": "plaintive-cuckoo",
+            "name": "Plaintive Cuckoo",
+            "tags": [
+                "Cuckoo"
+            ],
+            "family": "Cuckoos",
+            "latin_name": "cacomantis merulinus",
+            "ebird_code": "placuc1"
         },
         "plum-headed-parakeet": {
             "key": "plum-headed-parakeet",
@@ -8399,11 +8416,12 @@
             "name": "Taiga Flycatcher",
             "tags": [
                 "Flycatcher",
-                "Old World Flycatcher"
+                "Old World Flycatcher",
+                "Red-throated Flycatcher"
             ],
             "family": "Old World Flycatchers",
-            "ebird_code": "taifly1",
-            "latin_name": "ficedula albicilla"
+            "latin_name": "ficedula albicilla",
+            "ebird_code": "taifly1"
         },
         "tawny-bellied-babbler": {
             "key": "tawny-bellied-babbler",
@@ -9092,11 +9110,12 @@
             "key": "white-browed-wagtail",
             "name": "White-browed Wagtail",
             "tags": [
+                "Large Pied Wagtail",
                 "Wagtail"
             ],
             "family": "Wagtails and Pipits",
-            "ebird_code": "whbwag1",
-            "latin_name": "motacilla maderaspatensis"
+            "latin_name": "motacilla maderaspatensis",
+            "ebird_code": "whbwag1"
         },
         "white-capped-bunting": {
             "key": "white-capped-bunting",
@@ -9333,7 +9352,8 @@
             "key": "white-throated-flowerpecker",
             "name": "White-throated Flowerpecker",
             "tags": [
-                "Flowerpecker"
+                "Flowerpecker",
+                "Legge's Flowerpecker"
             ],
             "family": "Flowerpeckers",
             "latin_name": "pachyglossa vincens",

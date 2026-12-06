@@ -13,12 +13,14 @@ describe('Cropper Module', () => {
         `;
 
         // Mock Cropper global
-        global.Cropper = vi.fn().mockImplementation(() => ({
-            destroy: vi.fn(),
-            getCroppedCanvas: () => ({
-                toBlob: (cb) => cb(new Blob(['cropped'], { type: 'image/jpeg' }))
-            })
-        }));
+        global.Cropper = vi.fn().mockImplementation(function () {
+            return {
+                destroy: vi.fn(),
+                getCroppedCanvas: () => ({
+                    toBlob: (cb) => cb(new Blob(['cropped'], { type: 'image/jpeg' }))
+                })
+            };
+        });
 
         // Mock FileReader
         const mockFileReader = {
@@ -27,7 +29,7 @@ describe('Cropper Module', () => {
             }),
             onload: null
         };
-        vi.stubGlobal('FileReader', vi.fn(() => mockFileReader));
+        vi.stubGlobal('FileReader', vi.fn(function () { return mockFileReader; }));
     });
 
     it('should open the cropper modal and load image', () => {

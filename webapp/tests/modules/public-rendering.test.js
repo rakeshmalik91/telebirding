@@ -463,10 +463,12 @@ describe('Public Rendering', () => {
                 { title: 'Trip', date: 'Oct 2023', storyHtml: 'Fun' }
             ];
             // Mock IntersectionObserver
-            window.IntersectionObserver = vi.fn().mockImplementation((cb) => ({
-                observe: vi.fn(),
-                disconnect: vi.fn()
-            }));
+            window.IntersectionObserver = vi.fn().mockImplementation(function (cb) {
+                return {
+                    observe: vi.fn(),
+                    disconnect: vi.fn()
+                };
+            });
 
             Rendering.renderHome();
             expect($('.home .featured').hasClass('hidden')).toBe(false);
@@ -601,7 +603,7 @@ describe('Public Rendering', () => {
                 }
                 disconnect() { }
             }
-            window.IntersectionObserver = vi.fn().mockImplementation((cb) => new MockObserver(cb));
+            window.IntersectionObserver = vi.fn().mockImplementation(function (cb) { return new MockObserver(cb); });
         });
 
         it('should render stories completely and handle scrolling', () => {

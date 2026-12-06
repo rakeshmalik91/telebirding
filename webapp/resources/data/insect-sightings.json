@@ -1,6 +1,25 @@
 {
     "sightings": [
         {
+            "key": "s1796463833",
+            "species": "hypolimnas-bolina",
+            "date": "05-12-2026",
+            "city": "Howrah",
+            "state": "West Bengal",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "media": [
+                {
+                    "src": "images/hypolimnas-bolina-1796463848.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "4"
+        },
+        {
             "key": "s1795488890",
             "species": "sri-lankan-cricula-silkmoth",
             "date": "20-11-2026",
@@ -189,7 +208,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "pinned": true
         },
         {
@@ -287,7 +306,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "unconfirmed": true,
             "pinned": true
         },
@@ -618,7 +637,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "place": "Chidiyatapu"
         },
         {
@@ -650,7 +669,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "place": "Chidiyatapu"
         },
         {
@@ -688,7 +707,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "place": "Chidiyatapu"
         },
         {
@@ -799,7 +818,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "place": "Chidiyatapu"
         },
         {
@@ -825,7 +844,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "place": "Chidiyatapu"
         },
         {
@@ -869,7 +888,7 @@
                     }
                 }
             ],
-            "rating": "3",
+            "rating": "4",
             "place": "Chidiyatapu"
         },
         {
