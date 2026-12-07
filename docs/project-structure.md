@@ -34,7 +34,7 @@ telebirding/
 │   ├── 404.html                 # Fallback 404 error page
 │   ├── css/                     # Application stylesheets (Vanilla CSS)
 │   ├── scripts/                 # ES6 client JavaScript modules (State, filters, loaders)
-│   ├── resources/               # 📦 DATA & MEDIA ASSETS (data, dataset, images, videos)
+│   ├── resources/               # 📦 DATA & MEDIA ASSETS (data, dataset, images [LFS], videos [LFS], featured-images [LFS])
 │   ├── fonts/                   # Embedded web fonts
 │   ├── icons/                   # Favicon assets & app icons
 │   ├── lib/                     # External JS/CSS dependencies
@@ -59,6 +59,7 @@ telebirding/
 │   ├── android-release.md       # Android version bumping, packaging & release runbook
 │   ├── geocoding-and-boundaries.md # 4-level place hierarchy & GeoJSON polygon boundaries
 │   ├── ebird-api-and-syncing.md # eBird API integration & sync pipelines
+│   ├── git-lfs.md               # Git LFS setup and media asset workflow
 │   ├── project-structure.md     # Codebase layout & directory reference
 │   ├── NOTES.md                 # Design notes & decisions
 │   └── TODO.md                  # Task backlog & checklist

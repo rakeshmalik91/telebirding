@@ -1,13 +1,3 @@
-images
-videos
-# featured-images
-resources/images
-resources/videos
-# resources/featured-images
-webapp/resources/images
-webapp/resources/videos
-# webapp/resources/featured-images
-
 firebase-debug*.log
 .firebase
 

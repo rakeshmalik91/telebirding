@@ -32,14 +32,17 @@ The project is a static web app hosted on Firebase, using Vanilla JS, HTML, and 
 
 ### Prerequisites
 - **Node.js** (v20.x recommended)
+- **Git LFS** (`git lfs install`)
 - **Firebase CLI**
 - **gsutil** (Google Cloud Storage utility)
 
 ### Local Development
-1. **Clone the repository**:
+1. **Install Git LFS & Clone the repository**:
    ```bash
+   git lfs install
    git clone https://github.com/rakeshmalik91/telebirding.git
    ```
+   *(See [Git LFS Usage Guide](docs/git-lfs.md) for pulling and managing tracked media assets.)*
 2. **Setup Environment**:
    Run the setup script (Windows PowerShell):
    ```powershell
@@ -90,7 +93,7 @@ firebase deploy
 ```
 
 ### Data Management
-Data and media are stored in **Firebase Storage**.
+Data and media are stored in **Firebase Storage**, and large local media assets (`images/`, `videos/`, `featured-images/`) are tracked in Git via **Git LFS** (see [Git LFS Usage Guide](docs/git-lfs.md)).
 
 **Local Asset Structure (`webapp/resources/`)**:
 - `webapp/resources/data/`: JSON files (`birds.json`, `species.json`, `places.json`, etc.)
