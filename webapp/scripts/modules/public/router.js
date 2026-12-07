@@ -24,9 +24,16 @@ export function setMode(mode) {
         console.warn('Unknown mode:', mode);
         return;
     }
+    const opensFeedOnModeClick = !State.currentPage
+        || State.currentPage === Constants.HOME
+        || State.currentPage === Constants.STORIES
+        || State.currentPage === Constants.ABOUT;
     if (State.currentMode === mode) {
         // Still refresh toggle active state in case of external nav
         renderModeToggle(mode);
+        if (opensFeedOnModeClick) {
+            showPage(Constants.ARCHIVE);
+        }
         return;
     }
     State.updateCurrentMode(mode);
@@ -39,7 +46,9 @@ export function setMode(mode) {
     $('.right-pane').removeAttr('data-mode').empty();
 
     let targetPage = State.currentPage;
-    if (targetPage === Constants.EXPLORE_PAGE) {
+    if (opensFeedOnModeClick) {
+        targetPage = Constants.ARCHIVE;
+    } else if (targetPage === Constants.EXPLORE_PAGE) {
         targetPage = Constants.EXPLORE_MENU;
     }
 
@@ -54,7 +63,7 @@ export function setMode(mode) {
     // Preserve key params that affect the current view
     const urlParams = Util.getUrlParams();
     if (targetPage !== Constants.EXPLORE_MENU && urlParams.family) state.params.family = decodeURIComponent(urlParams.family);
-    if (urlParams.story) state.params.story = decodeURIComponent(urlParams.story);
+    if (targetPage === Constants.STORIES && urlParams.story) state.params.story = decodeURIComponent(urlParams.story);
     if (urlParams.sighting) state.params.sighting = decodeURIComponent(urlParams.sighting);
     if (urlParams.place) state.params.place = decodeURIComponent(urlParams.place);
     if (urlParams.date) state.params.date = decodeURIComponent(urlParams.date);

@@ -101,6 +101,31 @@ describe('Router Module', () => {
         expect(State.currentMode).toBe(Constants.MODE_REPTILE);
     });
 
+    it('setMode on home page should open the feed for the selected mode', () => {
+        State.updateCurrentPage(Constants.HOME);
+        State.updateCurrentMode(Constants.MODE_BIRD);
+
+        // Switching mode from home opens feed
+        Router.setMode(Constants.MODE_INSECT);
+        expect(State.currentMode).toBe(Constants.MODE_INSECT);
+        expect(State.currentPage).toBe(Constants.ARCHIVE);
+
+        // Clicking current mode from home also opens feed
+        State.updateCurrentPage(Constants.HOME);
+        Router.setMode(Constants.MODE_INSECT);
+        expect(State.currentPage).toBe(Constants.ARCHIVE);
+
+        // Switching mode or clicking active mode from stories or about also opens feed
+        State.updateCurrentPage(Constants.STORIES);
+        Router.setMode(Constants.MODE_REPTILE);
+        expect(State.currentMode).toBe(Constants.MODE_REPTILE);
+        expect(State.currentPage).toBe(Constants.ARCHIVE);
+
+        State.updateCurrentPage(Constants.ABOUT);
+        Router.setMode(Constants.MODE_REPTILE);
+        expect(State.currentPage).toBe(Constants.ARCHIVE);
+    });
+
     it('showStoriesPage should update UI', () => {
         Router.showStoriesPage();
         expect($('.home .featured').hasClass('collapsed')).toBe(true);
