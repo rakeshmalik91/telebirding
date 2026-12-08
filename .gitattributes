@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.html text
+webapp/resources/images/** filter=lfs diff=lfs merge=lfs -text
+webapp/resources/videos/** filter=lfs diff=lfs merge=lfs -text
+webapp/resources/featured-images/** filter=lfs diff=lfs merge=lfs -text
