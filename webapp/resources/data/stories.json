@@ -46,6 +46,74 @@
             ]
         },
         {
+            "title": "Kashmir",
+            "date": "October 2026",
+            "youtubeVideoId": "BeBZdigvOKA",
+            "storyHtml": "<p>Week-long birding trip in a non-birding season, followed by 3 week workcation at Brein Nishat, Srinagar</p>",
+            "itinerary": [
+                {
+                    "date": "16/10/2026",
+                    "activity": "Flight to Srinagar. Evening sightseeing at Shalimar & Nishat Garden."
+                },
+                {
+                    "date": "17/10/2026",
+                    "activity": "Stay at Srinagar. Birding at Gulmarg."
+                },
+                {
+                    "date": "18/10/2026",
+                    "activity": "Stay at Srinagar. Birding at Wular. Sightseeing at Naranag."
+                },
+                {
+                    "date": "19/10/2026",
+                    "activity": "Travel to Pahalgam."
+                },
+                {
+                    "date": "20/10/2026",
+                    "activity": "Birding at Pahalgam."
+                },
+                {
+                    "date": "21/10/2026",
+                    "activity": "Stay at Srinagar. Sightseeing at Sonmarg & Zojila."
+                },
+                {
+                    "date": "22/10/2026",
+                    "activity": "Stay at Srinagar. Birding at Dal Lake, Botanical Garden."
+                },
+                {
+                    "date": "22/10/2026",
+                    "activity": "Stay at Srinagar. Birding Pulwama."
+                },
+                {
+                    "date": "23/10 - 06/11/2026",
+                    "activity": "Workcation from Srinagar."
+                },
+                {
+                    "date": "07/11/2026",
+                    "activity": "Stay at Srinagar. Birding Pulwama (Pampore wetlands, Saffron fields etc)."
+                },
+                {
+                    "date": "08/11/2026",
+                    "activity": "Stay at Srinagar. Birding at Manasbal lake, Ganderbal forest."
+                },
+                {
+                    "date": "09 - 11/11/2026",
+                    "activity": "Workcation from Srinagar. "
+                },
+                {
+                    "date": "12/11/2026",
+                    "activity": "Flight from Srinagar."
+                }
+            ],
+            "sightings": [
+                {
+                    "text": "Sightings",
+                    "params": {
+                        "trip_id": "kashmir-2026"
+                    }
+                }
+            ]
+        },
+        {
             "title": "Andaman & Nicobar Islands",
             "date": "February - March 2026",
             "youtubeVideoId": "bqlvur3NTds",
