@@ -37,8 +37,45 @@ vi.mock('../../scripts/modules/admin/ui.js', () => ({
     closeModal: vi.fn()
 }));
 
+const PLACES_TAB_DOM = `
+            <div id="places-tab">
+                <select id="geo-provider-select"></select>
+                <span id="geo-provider-status"></span>
+                <select id="place-lookup-country"></select>
+                <select id="place-lookup-state"></select>
+                <input type="text" id="place-lookup-city" list="place-lookup-city-list" />
+                <datalist id="place-lookup-city-list"></datalist>
+                <input type="text" id="place-lookup-place" list="place-lookup-place-list" />
+                <datalist id="place-lookup-place-list"></datalist>
+                <select id="new-state-country-select"></select>
+                <select id="scan-country-filter"></select>
+                <div id="place-current-coords-box"></div>
+                <div id="place-current-coords-title"></div>
+                <div id="place-current-coords-text"></div>
+                <button id="btn-fetch-geo"></button>
+                <button id="btn-batch-regeocode-sub"></button>
+                <span id="geocode-stat-countries"></span>
+                <span id="geocode-stat-states"></span>
+                <span id="geocode-stat-cities"></span>
+                <span id="geocode-stat-places"></span>
+                <div id="geocode-missing-alert"></div>
+                <div id="missing-places-summary"></div>
+                <div id="missing-places-count"></div>
+                <div id="missing-places-list"></div>
+                <select id="boundary-inspect-country"></select>
+                <select id="boundary-inspect-state"></select>
+                <div id="boundary-stat-countries"></div>
+                <div id="boundary-stat-states"></div>
+                <div id="boundary-missing-alert"></div>
+            </div>
+        `;
+
 describe('Admin Places Geocoding Integration', () => {
     beforeEach(() => {
+        // Install the Places-tab DOM for every test: several tests rely on
+        // it without setting it up themselves and must not depend on a
+        // previous test having left the right markup in the body.
+        document.body.innerHTML = PLACES_TAB_DOM;
         AdminData.setRenderCallback(vi.fn());
         for (const key in AdminData.data) delete AdminData.data[key];
 
@@ -376,39 +413,7 @@ describe('Admin Places Geocoding Integration', () => {
     });
 
     it('setupPlacesTab should populate city and place datalists sorted by last used and limited', () => {
-        document.body.innerHTML = `
-            <div id="places-tab">
-                <select id="geo-provider-select"></select>
-                <span id="geo-provider-status"></span>
-                <select id="place-lookup-country"></select>
-                <select id="place-lookup-state"></select>
-                <input type="text" id="place-lookup-city" list="place-lookup-city-list" />
-                <datalist id="place-lookup-city-list"></datalist>
-                <input type="text" id="place-lookup-place" list="place-lookup-place-list" />
-                <datalist id="place-lookup-place-list"></datalist>
-                <select id="new-state-country-select"></select>
-                <select id="scan-country-filter"></select>
-                <div id="place-current-coords-box"></div>
-                <div id="place-current-coords-title"></div>
-                <div id="place-current-coords-text"></div>
-                <button id="btn-fetch-geo"></button>
-                <button id="btn-batch-regeocode-sub"></button>
-                <span id="geocode-stat-countries"></span>
-                <span id="geocode-stat-states"></span>
-                <span id="geocode-stat-cities"></span>
-                <span id="geocode-stat-places"></span>
-                <div id="geocode-missing-alert"></div>
-                <div id="missing-places-summary"></div>
-                <div id="missing-places-count"></div>
-                <div id="missing-places-list"></div>
-                <select id="boundary-inspect-country"></select>
-                <select id="boundary-inspect-state"></select>
-                <div id="boundary-stat-countries"></div>
-                <div id="boundary-stat-states"></div>
-                <div id="boundary-missing-alert"></div>
-            </div>
-        `;
-
+        // Places-tab DOM is installed by beforeEach (PLACES_TAB_DOM).
         AdminData.data.countries.India.states['West Bengal'].cities.Kolkata = {
             name: 'Kolkata',
             places: { NewTown: {}, Alipore: {} }

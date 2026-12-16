@@ -102,7 +102,7 @@ class CachedWebViewClient(private val siteCache: SiteCache) {
     }
 
     private fun createResponse(path: String, bytes: ByteArray): WebResourceResponse {
-        val mimeType = siteCache.getMimeType(path)
+        val mimeType = SiteCache.getMimeType(path)
         return WebResourceResponse(
             mimeType,
             if (mimeType.startsWith("text/")) "UTF-8" else null,

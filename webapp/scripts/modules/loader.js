@@ -1,6 +1,11 @@
 let _pageLoaderShownAt = 0;
 const PAGE_LOADER_MIN_MS = 150;
 let _loaderBlockers = new Set();
+// Tracks whether showLoader() has made the overlay visible and no fade-out
+// has been initiated yet. Lets hideLoader() be a no-op when the loader was
+// never shown (instead of fading out an already-hidden element based on a
+// stale _pageLoaderShownAt), and makes resetLoader() fully deterministic.
+let _loaderVisible = false;
 
 export function ensurePageLoader() {
     if (jQuery('#page-loader').length) return;
@@ -10,6 +15,8 @@ export function ensurePageLoader() {
 
 export function resetLoader() {
     _loaderBlockers.clear();
+    _pageLoaderShownAt = 0;
+    _loaderVisible = false;
 }
 
 /**
@@ -50,22 +57,26 @@ export function showLoader(key, text) {
     if (loader[0]) void loader[0].offsetHeight;
 
     _pageLoaderShownAt = Date.now();
+    _loaderVisible = true;
 }
 
 export function hideLoader(key) {
     if (key) _loaderBlockers.delete(key);
     if (_loaderBlockers.size > 0) return;
+    if (!_loaderVisible) return;
 
     const elapsed = Date.now() - (_pageLoaderShownAt || 0);
     const remaining = PAGE_LOADER_MIN_MS - elapsed;
     if (remaining > 0) {
         setTimeout(function () {
-            if (_loaderBlockers.size === 0) {
+            if (_loaderBlockers.size === 0 && _loaderVisible) {
+                _loaderVisible = false;
                 jQuery('#page-loader').fadeOut(150);
                 _pageLoaderShownAt = 0;
             }
         }, remaining);
     } else {
+        _loaderVisible = false;
         jQuery('#page-loader').fadeOut(150);
         _pageLoaderShownAt = 0;
     }

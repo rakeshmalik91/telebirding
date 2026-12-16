@@ -37,7 +37,25 @@ class SiteCache(private val context: Context) {
         private val DATA_TYPES = listOf("sightings", "species", "families", "likes")
         private val MODES = listOf("bird", "insect", "reptile")
 
-
+        // Kept in the companion object (pure function of the path) so it can
+        // be unit-tested on the JVM without a Context.
+        fun getMimeType(path: String): String = when {
+            path.endsWith(".html") -> "text/html"
+            path.endsWith(".css") -> "text/css"
+            path.endsWith(".js") -> "application/javascript"
+            path.endsWith(".json") -> "application/json"
+            path.endsWith(".jpg") || path.endsWith(".jpeg") -> "image/jpeg"
+            path.endsWith(".png") -> "image/png"
+            path.endsWith(".gif") -> "image/gif"
+            path.endsWith(".webp") -> "image/webp"
+            path.endsWith(".svg") -> "image/svg+xml"
+            path.endsWith(".mp4") -> "video/mp4"
+            path.endsWith(".webm") -> "video/webm"
+            path.endsWith(".ttf") -> "font/ttf"
+            path.endsWith(".woff") -> "font/woff"
+            path.endsWith(".woff2") -> "font/woff2"
+            else -> "application/octet-stream"
+        }
     }
 
     private val cacheBaseDir = File(context.filesDir, CACHE_DIR)
@@ -506,21 +524,4 @@ class SiteCache(private val context: Context) {
         }
     }
 
-    fun getMimeType(path: String): String = when {
-        path.endsWith(".html") -> "text/html"
-        path.endsWith(".css") -> "text/css"
-        path.endsWith(".js") -> "application/javascript"
-        path.endsWith(".json") -> "application/json"
-        path.endsWith(".jpg") || path.endsWith(".jpeg") -> "image/jpeg"
-        path.endsWith(".png") -> "image/png"
-        path.endsWith(".gif") -> "image/gif"
-        path.endsWith(".webp") -> "image/webp"
-        path.endsWith(".svg") -> "image/svg+xml"
-        path.endsWith(".mp4") -> "video/mp4"
-        path.endsWith(".webm") -> "video/webm"
-        path.endsWith(".ttf") -> "font/ttf"
-        path.endsWith(".woff") -> "font/woff"
-        path.endsWith(".woff2") -> "font/woff2"
-        else -> "application/octet-stream"
-    }
 }

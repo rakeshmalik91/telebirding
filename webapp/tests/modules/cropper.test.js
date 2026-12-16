@@ -1,9 +1,19 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { openCropper } from '../../scripts/modules/cropper.js';
-import { showLoader } from '../../scripts/modules/loader.js';
+import { showLoader, resetLoader } from '../../scripts/modules/loader.js?v=20261216_0415';
+
+afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+});
 
 describe('Cropper Module', () => {
     beforeEach(() => {
+        // Clear any loader blockers leaked by previous tests (e.g. the
+        // confirm/skip tests leave 'upload-media' shown); tests must not
+        // depend on execution order. Uses the same loader module instance
+        // as cropper.js (the ?v= specifier) so the reset actually applies.
+        resetLoader();
         document.body.innerHTML = `
             <div id="crop-modal" style="display:none">
                 <img id="crop-image">

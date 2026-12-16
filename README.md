@@ -72,6 +72,8 @@ The project is a static web app hosted on Firebase, using Vanilla JS, HTML, and 
    ```
    *This uses **Vitest** with a **jsdom** environment to verify core utility functions and UI helpers.*
 
+Both suites also run automatically in **GitHub Actions** (`.github/workflows/tests.yml`) on pushes to `dev`/`main` and on pull requests: the webapp job installs with `npm ci` and runs Vitest on Node 22; the Android job sets up JDK 17 + Android SDK 36 and runs `./gradlew test`.
+
 3. **Generate Full Project Coverage**:
    ```bash
    npm run coverage

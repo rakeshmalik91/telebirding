@@ -39,6 +39,8 @@ describe('Swipe-back (touch swipe right to go back)', () => {
     afterEach(() => {
         if (cleanup) cleanup();
         cleanup = null;
+        // Do not leak the mutated current page into other tests/files.
+        State.currentPage = Constants.HOME;
     });
 
     describe('isSwipeBackGesture', () => {

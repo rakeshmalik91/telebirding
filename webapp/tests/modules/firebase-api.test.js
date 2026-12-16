@@ -1,11 +1,19 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import FirebaseApi from '../../scripts/modules/firebase-api.js';
 
 describe('FirebaseApi', () => {
+    const originalLocation = global.window.location;
+
     beforeEach(() => {
         // Clear window mock if needed
         global.window.FIREBASE_ENABLED = undefined;
         // firebase is mocked in setup.js
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+        global.window.location = originalLocation;
+        global.window.FIREBASE_ENABLED = undefined;
     });
 
     it('should determine if Firebase is enabled based on origin', () => {
@@ -28,11 +36,16 @@ describe('FirebaseApi', () => {
         expect(FirebaseApi.FIREBASE_ENABLED).toBe(true);
     });
 
-    it('should initialize firebase correctly via getFirebase', () => {
-        vi.spyOn(firebase, 'initializeApp');
-        const fb = FirebaseApi.getFirebase();
+    it('should initialize firebase correctly via getFirebase', async () => {
+        // getFirebase() caches its instance in module state, so a fresh
+        // module instance is required to observe initializeApp being
+        // called regardless of which tests ran (and initialized) before.
+        vi.resetModules();
+        const { default: FreshFirebaseApi } = await import('../../scripts/modules/firebase-api.js');
+        const initSpy = vi.spyOn(firebase, 'initializeApp');
+        const fb = FreshFirebaseApi.getFirebase();
         expect(fb).toBe(firebase);
-        expect(firebase.initializeApp).toHaveBeenCalledWith(FirebaseApi.config);
+        expect(initSpy).toHaveBeenCalledWith(FreshFirebaseApi.config);
     });
 
     it('should activate app check when FIREBASE_APPCHECK_ENABLED is true', async () => {

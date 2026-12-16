@@ -90,6 +90,16 @@ describe('Admin Data Module', () => {
         global.firebase.storage().ref().delete.mockResolvedValue();
         global.firebase.storage().ref().put.mockReset();
         global.firebase.storage().ref().put.mockResolvedValue();
+        // Restore implementations that individual tests replace
+        // (mockRejectedValue / mockImplementation), so tests cannot leak
+        // behaviour into each other regardless of execution order.
+        FirebaseApi.moveFile.mockReset();
+        FirebaseApi.moveFile.mockResolvedValue(undefined);
+        Util.readJSONFiles.mockReset();
+        // uploadJSONData skips the upload when the serialized data matches
+        // lastUploadedData; clear it so a previous test's upload of the
+        // same fixture cannot suppress this test's upload.
+        for (const key in AdminData.lastUploadedData) delete AdminData.lastUploadedData[key];
         Util.resizeImage.mockResolvedValue(new Blob(['mocked'], {type: 'image/jpeg'}));
         delete global.EXIF.readFromBinaryFile;
         EXIF.getData.mockReset();
@@ -102,6 +112,9 @@ describe('Admin Data Module', () => {
     afterEach(() => {
         vi.clearAllTimers();
         vi.useRealTimers();
+        // Unwrap vi.spyOn wrappers (e.g. on storageRef.put, console.error)
+        // so they cannot leak into subsequent tests.
+        vi.restoreAllMocks();
     });
 
     describe('Metadata Management', () => {
@@ -436,13 +449,14 @@ describe('Admin Data Module', () => {
 
         it('should upload JSON data and handle errors', async () => {
             const putSpy = vi.spyOn(global.firebase.storage().ref(), 'put');
-            AdminData.uploadJSONData('sightings');
-            for(let i=0; i<10; i++) await Promise.resolve();
+            // Await completion so the module's isUploading flag is reset
+            // before the second call (a fixed number of microtask flushes
+            // is order-dependent).
+            await AdminData.uploadJSONData('sightings');
             expect(putSpy).toHaveBeenCalled();
             putSpy.mockReturnValue(Promise.reject({message: 'Failed'}));
             AdminData.data.sightings.push({ key: 's_err', species: 'error-spec' });
-            AdminData.uploadJSONData('sightings');
-            for(let i=0; i<10; i++) await Promise.resolve();
+            await AdminData.uploadJSONData('sightings');
             expect(global.alert).toHaveBeenCalledWith('Failed');
         });
 

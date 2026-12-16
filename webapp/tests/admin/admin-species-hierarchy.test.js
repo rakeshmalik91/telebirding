@@ -93,9 +93,42 @@ describe('Species Hierarchy & Subtabs Module', () => {
         vi.clearAllMocks();
         SpeciesHierarchy = await import('../../scripts/modules/admin/species-hierarchy.js');
         AdminData = await import('../../scripts/modules/admin/data.js');
+        // Reset ALL shared fixtures (not just families): individual tests
+        // mutate species/sightings, and those mutations must not leak into
+        // other tests regardless of execution order.
         AdminData.data.families = [
             { name: 'Accipitridae', sci_name: 'Accipitridae', ebird_code: 'accipi1' },
             { name: 'Passeridae', sci_name: 'Passeridae', ebird_code: 'passer1' }
+        ];
+        AdminData.data.species = {
+            'crested-serpent-eagle': {
+                key: 'crested-serpent-eagle',
+                name: 'Crested Serpent-Eagle',
+                family: 'Accipitridae',
+                latin_name: 'spilornis cheela',
+                ebird_code: 'crseag1',
+                tags: ['Eagle', 'Raptor']
+            },
+            'house-sparrow': {
+                key: 'house-sparrow',
+                name: 'House Sparrow',
+                family: 'Passeridae',
+                latin_name: 'passer domesticus',
+                ebird_code: 'houspa',
+                tags: ['Sparrow']
+            },
+            'unassigned-bird': {
+                key: 'unassigned-bird',
+                name: 'Mysterious Bird',
+                family: '',
+                latin_name: 'incertae sedis',
+                tags: ['Unknown']
+            }
+        };
+        AdminData.data.sightings = [
+            { species: 'crested-serpent-eagle' },
+            { species: 'crested-serpent-eagle' },
+            { species: 'house-sparrow' }
         ];
         SpeciesHierarchy._resetState();
     });

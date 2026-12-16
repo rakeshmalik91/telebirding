@@ -85,6 +85,9 @@ describe('Filters Module', () => {
         State.newSpeciesFilter = false;
         State.ratingFilter = 0;
         State.currentPage = Constants.ARCHIVE;
+        // initAutocomplete() takes a different path once initialized;
+        // reset so autocomplete tests are order-independent.
+        State.autocompleteInitialized = false;
 
         // Reset mocks
         vi.clearAllMocks();
@@ -572,18 +575,36 @@ describe('Filters Module', () => {
     });
 
     describe('initAutocomplete', () => {
-        it('should initialize autocomplete with sighting and place data and callbacks', () => {
+        it('should initialize autocomplete with sighting and place data and callbacks', async () => {
+            // filters.js keeps module-level autocomplete instances: once any
+            // earlier test created them, initAutocomplete() only updates
+            // their lists and never re-registers callbacks. Use a fresh
+            // module instance so first-time initialization is observed
+            // regardless of execution order.
+            vi.resetModules();
+            const FreshFilters = await import('../../scripts/modules/public/filters.js');
+            const FreshState = (await import('../../scripts/modules/public/state.js')).default;
+            FreshState.data = {
+                sightings: [
+                    { key: 's1', species: { name: 'Rock Pigeon', family: 'Columbidae', tags: ['feral'] }, place: 'Central Park', city: 'New York', state: 'NY', country: 'US' },
+                    { key: 's2', species: { name: 'Blue Jay', family: 'Corvidae', tags: ['common'] }, place: 'Backyard', city: 'Boston', state: 'MA', country: 'US' }
+                ],
+                countries: {
+                    'US': { name: 'United States', states: { 'NY': { name: 'New York' }, 'MA': { name: 'Massachusetts' } } }
+                }
+            };
+            FreshState.currentPage = Constants.ARCHIVE;
+
             window.callbackCaptor = {};
-            
-            document.body.innerHTML += `
+            document.body.innerHTML = `
                 <div class="filter">
                     <input data-value="sighting" />
                     <input data-value="place" />
                 </div>
             `;
 
-            Filters.initAutocomplete();
-            expect(State.autocompleteInitialized).toBe(true);
+            FreshFilters.initAutocomplete();
+            expect(FreshState.autocompleteInitialized).toBe(true);
 
             window.showPage = vi.fn();
             // Trigger callbacks

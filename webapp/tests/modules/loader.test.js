@@ -49,10 +49,12 @@ describe('Loader', () => {
         showLoader('a', 'A');
         showLoader('b', 'B');
         resetLoader();
-        // After reset, hide should work since no blockers
-        hideLoader();
-        // Some time may need to pass
+        // After reset, stale blockers no longer prevent hiding: a fresh
+        // show/hide cycle must be able to fade the loader out.
+        showLoader('c', 'C');
         vi.advanceTimersByTime(200);
+        hideLoader('c');
+        expect($.fn.fadeOut).toHaveBeenCalled();
     });
 
     it('should hide immediately when elapsed > min time', () => {

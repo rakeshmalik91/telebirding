@@ -1,0 +1,90 @@
+name: Tests
+
+# Runs the webapp (Vitest) and Android (Gradle/JUnit) unit test suites on
+# every push to the integration branches and on every pull request, so
+# broken tests are caught before the Firebase deploy workflows run.
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  webapp:
+    name: Webapp tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run webapp tests
+        run: npm test
+
+  android:
+    name: Android tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: telebirding-android-app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            telebirding-android-app/gradle/wrapper/gradle-wrapper.properties
+            telebirding-android-app/gradle/libs.versions.toml
+            telebirding-android-app/build.gradle.kts
+            telebirding-android-app/app/build.gradle.kts
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36 components
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Run Android unit tests
+        run: ./gradlew test --no-daemon
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-reports
+          path: |
+            telebirding-android-app/app/build/reports/tests/
+            telebirding-android-app/app/build/test-results/
+          if-no-files-found: ignore
