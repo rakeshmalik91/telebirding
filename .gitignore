@@ -47,3 +47,4 @@ utils/.cache
 
 .shai
 docs/TODO.md
+logs/*

@@ -70,11 +70,16 @@ jobs:
             telebirding-android-app/build.gradle.kts
             telebirding-android-app/app/build.gradle.kts
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # NOTE: do not use android-actions/setup-android here. Its v3 action
+      # runs `sdkmanager tools` (legacy package), which no longer exists in
+      # recent cmdline-tools and fails the job (see logs/ci.zip). GitHub's
+      # ubuntu runners already ship the Android SDK + sdkmanager, so just
+      # accept licenses and install the components this project needs.
       - name: Install Android SDK 36 components
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: |
+          export PATH="$PATH:${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin"
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Run Android unit tests
         run: ./gradlew test --no-daemon

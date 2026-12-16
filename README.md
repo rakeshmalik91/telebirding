@@ -86,6 +86,7 @@ Both suites also run automatically in **GitHub Actions** (`.github/workflows/tes
 Deployments are automated through **GitHub Actions**.
 
 - **Hosting & Storage Rules**: Pushing to the `dev` branch or creating a PR automatically triggers the deployment of both Hosting and `storage.rules`.
+- **Netlify**: `.github/workflows/netlify-deploy.yml` deploys to Netlify via the Netlify CLI, but only when manually triggered from the Actions tab (choose `production` to deploy and publish live, or `preview` for a draft URL). It requires the `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` repository secrets.
 - **Permissions Error**: If the GitHub Action fails with a `403 Permission denied` error on `firebasestorage.defaultBucket.get`, the Service Account lacks the required permissions.
   - Fix this by granting the **Firebase Admin** role to the GitHub Actions Service Account in the [Google Cloud IAM Console](https://console.cloud.google.com/iam-admin/iam?project=telebirding-49623).
 
