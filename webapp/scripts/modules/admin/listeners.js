@@ -127,6 +127,20 @@ export function setupDashboardListeners(render, viewState) {
             ${rowsHtml}
         `);
         $details.show();
+
+        if (item.type !== 'video' && item.src) {
+            const img = new Image();
+            img.onload = () => {
+                const dimRow = $(`
+                    <div class="media-popup-detail-row">
+                        <span class="media-popup-detail-label">Dimensions</span>
+                        <span class="media-popup-detail-value">${img.naturalWidth} × ${img.naturalHeight}</span>
+                    </div>
+                `);
+                $body.append(dimRow);
+            };
+            img.src = item.src;
+        }
     }
 
     function showPreviewMediaAt(index) {
