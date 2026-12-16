@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { showLoader, hideLoader, resetLoader } from '../../scripts/modules/loader.js';
+import { showLoader, hideLoader, resetLoader, flushLoaderPaint } from '../../scripts/modules/loader.js';
 
 describe('Loader', () => {
     beforeEach(() => {
@@ -103,6 +103,35 @@ describe('Loader', () => {
         showLoader('a');
         showLoader('b');
         expect($('#page-loader').length).toBe(1);
+    });
+
+    it('flushLoaderPaint resolves only after the browser has painted (double rAF)', async () => {
+        vi.useRealTimers();
+        const originalRaf = globalThis.requestAnimationFrame;
+        const callbacks = [];
+        globalThis.requestAnimationFrame = (cb) => { callbacks.push(cb); return callbacks.length; };
+        try {
+            showLoader('convert-arw', 'Converting ARW to JPG...');
+            expect($('#page-loader').css('display')).toBe('flex');
+
+            let resolved = false;
+            const promise = flushLoaderPaint().then(() => { resolved = true; });
+
+            // Not resolved before any animation frame runs.
+            expect(callbacks.length).toBe(1);
+            expect(resolved).toBe(false);
+
+            callbacks[0](performance.now());
+            // First frame registers the second one; still not resolved.
+            expect(callbacks.length).toBe(2);
+            expect(resolved).toBe(false);
+
+            callbacks[1](performance.now());
+            await promise;
+            expect(resolved).toBe(true);
+        } finally {
+            globalThis.requestAnimationFrame = originalRaf;
+        }
     });
 
     it('should handle hideLoader when loader was never shown', () => {

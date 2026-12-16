@@ -2,7 +2,7 @@ import Constants from '../constants.js';
 import FirebaseApi from '../firebase-api.js';
 import Util from '../util.js';
 import { customConfirm, customAlert, showToast, showModal, closeModal } from './ui.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 import { currentMode, data, uploadJSONData, triggerRender, syncSightingsData, historyManager } from './data.js';
 
 export function setupRestoreListeners() {

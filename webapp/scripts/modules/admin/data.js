@@ -1,7 +1,7 @@
 import Constants from '../constants.js';
 import Util from '../util.js';
 import FirebaseApi from '../firebase-api.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 import { UndoRedoManager } from './history.js';
 import { lookupLocation, geoService, fetchStatesForCountry } from '../geo-service.js';
 

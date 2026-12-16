@@ -36,7 +36,7 @@ vi.mock('../../scripts/modules/ui-helpers.js', () => ({
     getSelectOptionsDOM: vi.fn(() => '')
 }));
 
-vi.mock('../../scripts/modules/cropper.js', () => ({
+vi.mock('../../scripts/modules/cropper.js?v=20261216_0415', () => ({
     openCropper: vi.fn((file, callback) => callback(file))
 }));
 
@@ -798,7 +798,7 @@ describe('Admin Rendering - Readonly Operations', () => {
         });
 
         it('should handle image file upload and call openCropper and uploadMedia', async () => {
-            const cropper = await import('../../scripts/modules/cropper.js');
+            const cropper = await import('../../scripts/modules/cropper.js?v=20261216_0415');
             AdminData.uploadMedia.mockClear();
             cropper.openCropper.mockClear();
 
@@ -833,7 +833,7 @@ describe('Admin Rendering - Readonly Operations', () => {
         });
 
         it('should handle drag and drop of image files onto a sighting row', async () => {
-            const cropper = await import('../../scripts/modules/cropper.js');
+            const cropper = await import('../../scripts/modules/cropper.js?v=20261216_0415');
             AdminData.uploadMedia.mockClear();
             cropper.openCropper.mockClear();
 
@@ -856,7 +856,7 @@ describe('Admin Rendering - Readonly Operations', () => {
         });
 
         it('should handle drag and drop of image files directly onto .media-container', async () => {
-            const cropper = await import('../../scripts/modules/cropper.js');
+            const cropper = await import('../../scripts/modules/cropper.js?v=20261216_0415');
             AdminData.uploadMedia.mockClear();
             cropper.openCropper.mockClear();
 

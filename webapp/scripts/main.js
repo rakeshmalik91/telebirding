@@ -1,6 +1,6 @@
 import Constants from './modules/constants.js';
 import Util from './modules/util.js';
-import { showLoader } from './modules/loader.js';
+import { showLoader } from './modules/loader.js?v=20261216_0415';
 import {
 	rollSightingCarousal, showMore, setSiteLogo,
 	initHomePageCarousal, rollHomePageCarousal, copyStoryLink,
@@ -20,6 +20,7 @@ import {
 	previewImage, removePreviewImage, scrollPreviewImageSighting, scrollPreviewImage, toggleSlideshow
 } from './modules/public/preview.js';
 import { like } from './modules/public/data-helpers.js';
+import { initSwipeBack } from './modules/public/swipe-back.js';
 
 // Expose functions to window for HTML onclick handlers
 window.showPage = showPage;
@@ -64,6 +65,9 @@ window.showMore = showMore;
 window.like = like;
 window.renderPageName = renderPageName;
 window.copyStoryLink = copyStoryLink;
+
+// Touch swipe left -> right goes back (except on archive/grid pages).
+initSwipeBack();
 
 $(window).on('resize', syncDesktopHeaderHeight);
 window.copyCurrentPageUrl = copyCurrentPageUrl;

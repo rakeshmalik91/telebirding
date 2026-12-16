@@ -7,7 +7,7 @@ import { customAlert } from './modules/admin/ui.js';
 import {
 	setupUpdateSpeciesForm, renderSightingsTable, updatePaginationControls, setupAddFamilyForm, setupPlacesTab,
 	setupSiteDataTab, setupStoriesTab, setupSpeciesSubtabs, renderSpeciesHierarchy
-} from './modules/admin/rendering.js';
+} from './modules/admin/rendering.js?v=20261216_0415';
 import { setupAuthListeners } from './modules/admin/auth.js';
 import { setupDashboardListeners } from './modules/admin/listeners.js';
 import { setupCleanupListeners } from './modules/admin/cleanup.js';

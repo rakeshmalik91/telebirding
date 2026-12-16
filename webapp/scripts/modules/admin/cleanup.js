@@ -2,7 +2,7 @@ import Constants from '../constants.js';
 import FirebaseApi from '../firebase-api.js';
 import Util from '../util.js';
 import { customAlert, customConfirm } from './ui.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 
 export function setupCleanupListeners() {
     $('.cleanup-media').click(async function () {

@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { openCropper } from '../../scripts/modules/cropper.js';
+import { showLoader } from '../../scripts/modules/loader.js';
 
 describe('Cropper Module', () => {
     beforeEach(() => {
@@ -130,6 +131,36 @@ describe('Cropper Module', () => {
         openCropper(file2, vi.fn());
         expect(document.getElementById('crop-modal').style.display).toBe('flex');
         vi.useRealTimers();
+    });
+
+    it('keeps the convert loader up until the cropper is ready, then hides it', () => {
+        vi.useFakeTimers();
+        const fadeOutSpy = vi.spyOn($.fn, 'fadeOut').mockImplementation(function () {
+            this.hide();
+            return this;
+        });
+        try {
+            showLoader('convert-arw', 'Converting ARW to JPG...');
+            const file = new File(['test'], 'test.jpg', { type: 'image/jpeg' });
+            openCropper(file, vi.fn());
+
+            // Image not loaded yet: overlay must still be visible, even
+            // well past the loader's minimum display time.
+            vi.advanceTimersByTime(500);
+            expect($('#page-loader').css('display')).toBe('flex');
+            expect(fadeOutSpy).not.toHaveBeenCalled();
+
+            // Once the image loads and the Cropper initializes, the
+            // conversion loader is hidden.
+            const image = document.getElementById('crop-image');
+            image.onload();
+            vi.advanceTimersByTime(1000);
+            expect(fadeOutSpy).toHaveBeenCalled();
+            expect($('#page-loader').css('display')).toBe('none');
+        } finally {
+            fadeOutSpy.mockRestore();
+            vi.useRealTimers();
+        }
     });
 
     it('should blur active element when opening', () => {

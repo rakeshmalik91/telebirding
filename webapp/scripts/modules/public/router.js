@@ -9,7 +9,7 @@ import {
     renderMapMenu, renderMapPage, renderHome, renderLocationList, renderYearList, renderStories
 } from './rendering.js';
 import State from './state.js';
-import { showLoader, hideLoader, resetLoader } from '../loader.js';
+import { showLoader, hideLoader, resetLoader } from '../loader.js?v=20261216_0415';
 import { setSiteLogo, stopYoutubeVideos, renderModeToggle, updateMobileNavActiveTab, updateMobileFilterToggleBadge, updateSortToggleLabel } from './ui-helpers.js';
 import { computeInternalDataFields } from './data-helpers.js';
 

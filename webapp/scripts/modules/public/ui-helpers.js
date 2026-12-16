@@ -1,7 +1,7 @@
 import Util from '../util.js';
 import Constants from '../constants.js';
 import { renderStories } from './rendering.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 import State from './state.js';
 
 // ----------------- archive page sighting carousal -----------------

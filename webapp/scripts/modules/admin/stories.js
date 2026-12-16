@@ -1,5 +1,5 @@
 import { data, syncStoriesData, uploadJSONData } from './data.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 import Util from '../util.js';
 import FirebaseApi from '../firebase-api.js';
 import { customAlert, customConfirm, showToast } from './ui.js';

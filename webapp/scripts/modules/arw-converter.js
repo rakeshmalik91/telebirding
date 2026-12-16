@@ -142,9 +142,29 @@ function findJpegEnd(bytes, start) {
     return -1;
 }
 
-function scanLargestJpeg(bytes) {
+// Yield to the browser periodically while scanning large RAW files so the
+// "Converting ARW to JPG..." loader overlay can paint and keep animating
+// instead of the tab appearing frozen for the whole scan.
+const SCAN_YIELD_BYTES = 4 * 1024 * 1024;
+
+function yieldToBrowser() {
+    return new Promise((resolve) => {
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => resolve());
+        } else {
+            setTimeout(resolve, 0);
+        }
+    });
+}
+
+async function scanLargestJpeg(bytes) {
     let best = null;
+    let lastYieldAt = 0;
     for (let i = 0; i + 4 < bytes.length; i++) {
+        if (i - lastYieldAt >= SCAN_YIELD_BYTES) {
+            lastYieldAt = i;
+            await yieldToBrowser();
+        }
         if (bytes[i] === 0xFF && bytes[i + 1] === 0xD8 && bytes[i + 2] === 0xFF) {
             const marker = bytes[i + 3];
             if ((marker >= 0xE0 && marker <= 0xEF) || marker === 0xDB || marker === 0xC0 || marker === 0xC4) {
@@ -177,7 +197,7 @@ export async function convertArwToJpg(file) {
 
     // If TIFF IFDs only exposed a tiny thumbnail (< 50KB), scan for a larger embedded preview
     if (!best || best.length < 50 * 1024) {
-        const scanned = scanLargestJpeg(bytes);
+        const scanned = await scanLargestJpeg(bytes);
         if (scanned && (!best || scanned.length > best.length)) {
             best = scanned;
         }

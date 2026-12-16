@@ -1,7 +1,7 @@
 import Constants from '../constants.js';
 import Util from '../util.js';
 import { getSelectDOM, getSelectOptionsDOM } from '../ui-helpers.js?v=20260713-0645';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader, flushLoaderPaint } from '../loader.js?v=20261216_0415';
 import EbirdApi from '../ebird-api.js';
 import { initSearchableSelect, initSearchableSelects, destroySearchableSelect } from '../searchable-select.js?v=20260923_4';
 import { setChips } from './chip-input.js';
@@ -16,8 +16,8 @@ import {
 import { geoService, lookupLocation, setGeoProvider } from '../geo-service.js';
 import { showToast, customAlert } from './ui.js';
 
-import { openCropper, cropImageWithRatios } from '../cropper.js';
-import { isArwFile, convertArwToJpg } from '../arw-converter.js';
+import { openCropper, cropImageWithRatios } from '../cropper.js?v=20261216_0415';
+import { isArwFile, convertArwToJpg } from '../arw-converter.js?v=20261216_0415';
 
 export function getValue(sighting, prop) {
     return sighting[prop] ? sighting[prop] : '';
@@ -983,13 +983,22 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
             if (allFiles.some(isArwFile)) {
                 showLoader('convert-arw', 'Converting ARW to JPG...');
                 try {
+                    // Converting a RAW file is heavy synchronous work: let the
+                    // browser paint the loader overlay first, otherwise it
+                    // never becomes visible before the conversion finishes.
+                    await flushLoaderPaint();
                     allFiles = await Promise.all(allFiles.map(f => (isArwFile(f) ? convertArwToJpg(f) : f)));
                 } catch (err) {
                     customAlert(err?.message || 'Failed to convert ARW file to JPG.');
-                    return;
-                } finally {
                     hideLoader('convert-arw');
+                    return;
                 }
+                // Deliberately keep the 'convert-arw' loader up after the
+                // conversion: reading/decoding the image for the cropper
+                // can take longer than the conversion itself, and that gap
+                // previously left the screen with no overlay at all.
+                // openCropper() hides 'convert-arw' once the crop UI is
+                // actually ready (see cropper.js).
             }
             const imageFiles = allFiles.filter(f => f && f.type && f.type.match(/image.*/));
             const otherFiles = allFiles.filter(f => f && (!f.type || !f.type.match(/image.*/)));
@@ -1013,12 +1022,21 @@ export function renderSightingsTable(OFFSET, ROWS, preserveScroll = true) {
                     const originalSources = [...imageFiles, ...otherFiles];
                     uploadMedia(sightingKey, filesToUpload, originalSources);
                 };
-                if (imageFiles.length > 1) {
-                    openCropper(firstImage, onCropDone, { totalCount: imageFiles.length, includeCropMeta: true });
-                } else {
-                    openCropper(firstImage, onCropDone);
+                // Keep (or raise) the loader while the cropper image loads;
+                // openCropper hides 'convert-arw' when the crop UI is ready.
+                showLoader('convert-arw', 'Preparing crop...');
+                try {
+                    if (imageFiles.length > 1) {
+                        openCropper(firstImage, onCropDone, { totalCount: imageFiles.length, includeCropMeta: true });
+                    } else {
+                        openCropper(firstImage, onCropDone);
+                    }
+                } catch (err) {
+                    hideLoader('convert-arw');
+                    customAlert(err?.message || 'Failed to open the cropper.');
                 }
             } else {
+                hideLoader('convert-arw');
                 showLoader('upload-media', 'Uploading Media...');
                 uploadMedia(sightingKey, allFiles);
             }

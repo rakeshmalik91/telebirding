@@ -2066,7 +2066,8 @@
                 }
             ],
             "rating": "2",
-            "trip_id": "sri-lanka-2026"
+            "trip_id": "sri-lanka-2026",
+            "gender": "F"
         },
         {
             "key": "s1794906409",
@@ -2355,6 +2356,33 @@
             ],
             "rating": "4",
             "trip_id": "sri-lanka-2026"
+        },
+        {
+            "key": "s1797392890",
+            "species": "emerald-dove",
+            "date": "15-11-2026",
+            "place": "Martin's Lodge",
+            "city": "Sinharaja Forest Reserve",
+            "state": "Southern Province",
+            "country": "Sri Lanka",
+            "time_of_day": "Day",
+            "weather": "Foggy",
+            "trip_id": "sri-lanka-2026",
+            "media": [
+                {
+                    "src": "images/emerald-dove-1797393170.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/emerald-dove-1797393355.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
         },
         {
             "key": "s1795502487",

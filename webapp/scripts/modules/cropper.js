@@ -1,4 +1,4 @@
-import { showLoader, hideLoader } from './loader.js';
+import { showLoader, hideLoader } from './loader.js?v=20261216_0415';
 
 let currentCropper = null;
 let escapeHandler = null;
@@ -47,7 +47,11 @@ export function cropImageWithRatios(file, cropRatios) {
 }
 
 export function openCropper(file, callback, options = {}) {
-    hideLoader('upload-media');
+    // NOTE: do not hide the loader here. The caller keeps the
+    // 'convert-arw' loader up while this function's async image load
+    // runs; it is hidden below once the Cropper is initialized (or on
+    // error/cancel/Escape), so the overlay covers the whole wait
+    // instead of disappearing before the crop UI appears.
     // Store original file for skip functionality
     originalFile = file;
 
@@ -77,6 +81,9 @@ export function openCropper(file, callback, options = {}) {
         image.src = e.target.result;
 
         // Wait for image to load, then init cropper
+        image.onerror = function () {
+            hideLoader('convert-arw');
+        };
         image.onload = function () {
             // Delay slightly to ensure layout is ready
             setTimeout(() => {
@@ -86,6 +93,8 @@ export function openCropper(file, callback, options = {}) {
                     autoCropArea: 0.9,
                     toggleDragModeOnDblclick: false,
                 });
+                // Crop UI is ready: drop the conversion/preparation overlay.
+                hideLoader('convert-arw');
             }, 50);
         };
 
@@ -107,6 +116,7 @@ export function openCropper(file, callback, options = {}) {
         escapeHandler = function (evt) {
             if (evt.key === 'Escape' || evt.keyCode === 27) {
                 hideLoader('upload-media');
+                hideLoader('convert-arw');
                 closeModal();
             }
         };
@@ -182,8 +192,12 @@ export function openCropper(file, callback, options = {}) {
         newCancelBtn.addEventListener('click', function (evt) {
             evt.preventDefault();
             hideLoader('upload-media');
+            hideLoader('convert-arw');
             closeModal();
         });
+    };
+    reader.onerror = function () {
+        hideLoader('convert-arw');
     };
     reader.readAsDataURL(file);
 }

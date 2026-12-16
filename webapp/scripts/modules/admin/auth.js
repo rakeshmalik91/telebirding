@@ -1,6 +1,6 @@
 import Util from '../util.js';
 import FirebaseApi from '../firebase-api.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 import { customAlert } from './ui.js';
 
 export function tryLogin(password) {

@@ -58,6 +58,24 @@ describe('ARW Converter Module', () => {
         expect(Array.from(new Uint8Array(outBuf))).toEqual(Array.from(fakeJpeg));
     });
 
+    it('finds the embedded JPEG in a large RAW file (async scan yields to the browser)', async () => {
+        // No TIFF JPEG tags, so conversion falls back to scanning the raw
+        // bytes for the largest embedded JPEG. Padding past the 4MB yield
+        // threshold ensures the scan yields periodically (keeping the
+        // "Converting..." overlay responsive) instead of blocking.
+        const fakeJpeg = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0x11, 0x22, 0xFF, 0xD9]);
+        const padding = new Uint8Array(5 * 1024 * 1024);
+        const buf = new ArrayBuffer(padding.length + fakeJpeg.length);
+        const bytes = new Uint8Array(buf);
+        bytes.set(padding);
+        bytes.set(fakeJpeg, padding.length);
+
+        const arwFile = new File([buf], 'big.ARW', { type: '' });
+        const jpgFile = await convertArwToJpg(arwFile);
+        expect(jpgFile.name).toBe('big.jpg');
+        expect(jpgFile.size).toBe(fakeJpeg.length);
+    });
+
     it('throws a clear error when ARW contains no embedded JPEG', async () => {
         const invalidArw = new File([new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8])], 'bad.ARW');
         await expect(convertArwToJpg(invalidArw)).rejects.toThrow('Could not extract JPEG preview from bad.ARW');

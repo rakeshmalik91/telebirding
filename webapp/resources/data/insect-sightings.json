@@ -470,6 +470,12 @@
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
+                },
+                {
+                    "src": "images/common-baron-butterfly--1797338256.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
                 }
             ],
             "rating": "3"

@@ -3,7 +3,7 @@ import {
     undoSighting, redoSighting, delayPendingSave, moveSighting, deleteMedia,
     getMaxPinnedCount, setMaxPinnedCount
 } from './data.js';
-import { showLoader, hideLoader } from '../loader.js';
+import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
 import { customConfirm } from './ui.js';
 import { setupChipInputs } from './chip-input.js';
 

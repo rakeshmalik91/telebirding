@@ -12,6 +12,27 @@ export function resetLoader() {
     _loaderBlockers.clear();
 }
 
+/**
+ * Resolves after the browser has had a chance to paint the loader shown by
+ * showLoader(). showLoader() only forces layout (reflow), not a paint, so
+ * heavy synchronous work started immediately afterwards (e.g. converting a
+ * large ARW file) blocks the main thread before the overlay ever becomes
+ * visible. Awaiting this (double requestAnimationFrame, with a timer
+ * fallback) yields to the browser so the overlay is actually on screen —
+ * and its CSS animation can run — before that work begins.
+ */
+export function flushLoaderPaint() {
+    return new Promise((resolve) => {
+        if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => resolve());
+            });
+        } else {
+            setTimeout(resolve, 16);
+        }
+    });
+}
+
 export function showLoader(key, text) {
     if (key) _loaderBlockers.add(key);
     ensurePageLoader();
