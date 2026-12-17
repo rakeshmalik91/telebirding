@@ -264,7 +264,7 @@ function buildSpeciesRowHtml(sp, famKey, isBirdMode, sightingsCount, isEditing, 
                 </td>
                 ${isBirdMode ? `<td><input type="text" class="spreadsheet-cell-input inline-edit-sp-ebird" value="${escapeHtml(sp.ebird_code || '')}" placeholder="eBird Code" /></td>` : ''}
                 <td>
-                    <input type="text" class="spreadsheet-cell-input inline-edit-sp-tags" value="${escapeHtml((sp.tags || []).join(', '))}" placeholder="Tags (comma-separated)" />
+                    <textarea class="spreadsheet-cell-input inline-edit-sp-tags" placeholder="Tags (comma-separated)" style="min-height: 40px;">${escapeHtml((sp.tags || []).join(', '))}</textarea>
                 </td>
                 <td style="text-align: center; color: #94a3b8;">
                     ${sightingsCount}
@@ -571,7 +571,7 @@ export function renderSpeciesHierarchy() {
     const rowsHtml = buildHierarchyRowsHtml(displayGroups, index, isBirdMode);
 
     const tableHtml = `
-        <div class="spreadsheet-table-wrapper" style="overflow-x: auto; max-height: 600px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 6px;">
+        <div class="spreadsheet-table-wrapper" style="overflow-x: auto; max-height: 1200px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 6px;">
             <table class="spreadsheet-table" id="species-hierarchy-table">
                 <thead>
                     <tr>
@@ -604,6 +604,20 @@ export function renderSpeciesHierarchy() {
 
     // Bind event handlers via delegation
     bindHierarchyEvents($container, isBirdMode);
+}
+
+/**
+ * Re-renders the hierarchy while preserving the scroll position of the
+ * spreadsheet table wrapper, so inline edits don't jump the view to top.
+ */
+function renderPreservingScroll() {
+    const $oldWrapper = $('#species-hierarchical-section').find('.spreadsheet-table-wrapper');
+    const scrollTopBefore = $oldWrapper.length ? $oldWrapper.scrollTop() : 0;
+    renderSpeciesHierarchy();
+    const $newWrapper = $('#species-hierarchical-section').find('.spreadsheet-table-wrapper');
+    if ($newWrapper.length) {
+        $newWrapper.scrollTop(scrollTopBefore);
+    }
 }
 
 function buildStatsHtml(index, displayGroups, visibleSpeciesCount) {
@@ -905,7 +919,7 @@ function bindHierarchyEvents($container, isBirdMode) {
         e.stopPropagation();
         const key = $(this).data('key');
         editingTarget = { type: 'species', key };
-        renderSpeciesHierarchy();
+        renderPreservingScroll();
     });
 
     // Delete Species
@@ -937,14 +951,14 @@ function bindHierarchyEvents($container, isBirdMode) {
         saveSpecies(key, name, tags, family, latinName, ebirdCode);
         editingTarget = null;
         invalidateHierarchyCache();
-        renderSpeciesHierarchy();
+        renderPreservingScroll();
     });
 
     // Cancel inline editing
     $container.on('click.hierarchy', '.btn-cancel-inline', function (e) {
         e.stopPropagation();
         editingTarget = null;
-        renderSpeciesHierarchy();
+        renderPreservingScroll();
     });
 
     // Edit in Form (populates update species form and switches to subtab 1)

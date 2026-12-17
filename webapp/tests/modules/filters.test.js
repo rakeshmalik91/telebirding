@@ -154,6 +154,28 @@ describe('Filters Module', () => {
             expect(State.data.filteredSightings[0].species.name).toBe('Blue Jay');
         });
 
+        it('should filter by exact quoted phrase in name', () => {
+            Filters.filterAndSortData({ sighting: '"Rock Pigeon"' });
+            expect(State.data.filteredSightings.length).toBe(1);
+            expect(State.data.filteredSightings[0].species.name).toBe('Rock Pigeon');
+        });
+
+        it('should filter by exact quoted phrase in tag', () => {
+            Filters.filterAndSortData({ sighting: '"feral"' });
+            expect(State.data.filteredSightings.length).toBe(1);
+            expect(State.data.filteredSightings[0].species.name).toBe('Rock Pigeon');
+        });
+
+        it('should not match substring when quoted', () => {
+            Filters.filterAndSortData({ sighting: '"Pigeon"' });
+            expect(State.data.filteredSightings.length).toBe(0);
+        });
+
+        it('should not match partial quoted phrase', () => {
+            Filters.filterAndSortData({ sighting: '"Rock"' });
+            expect(State.data.filteredSightings.length).toBe(0);
+        });
+
         it('should filter by place', () => {
             Filters.filterAndSortData({ place: 'Central Park' });
             expect(State.data.filteredSightings.length).toBe(1);

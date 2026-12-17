@@ -319,6 +319,36 @@ describe('Species Hierarchy & Subtabs Module', () => {
             );
         });
 
+        it('should preserve scroll position when entering inline edit mode for species', () => {
+            SpeciesHierarchy.renderSpeciesHierarchy();
+
+            const $wrapper = $('#species-hierarchical-section').find('.spreadsheet-table-wrapper');
+            $wrapper.scrollTop(250);
+
+            $('.btn-edit-sp-inline[data-key="house-sparrow"]').click();
+
+            const $newWrapper = $('#species-hierarchical-section').find('.spreadsheet-table-wrapper');
+            expect($newWrapper.scrollTop()).toBe(250);
+            expect($('.inline-edit-sp-name').val()).toBe('House Sparrow');
+        });
+
+        it('should preserve scroll position after saving inline species edit', () => {
+            SpeciesHierarchy.renderSpeciesHierarchy();
+
+            const $wrapper = $('#species-hierarchical-section').find('.spreadsheet-table-wrapper');
+            $wrapper.scrollTop(250);
+
+            // Enter edit mode
+            $('.btn-edit-sp-inline[data-key="house-sparrow"]').click();
+
+            // Save edit
+            $('.btn-save-sp-inline').click();
+
+            const $newWrapper = $('#species-hierarchical-section').find('.spreadsheet-table-wrapper');
+            expect($newWrapper.scrollTop()).toBe(250);
+            expect($('.inline-edit-sp-name').length).toBe(0);
+        });
+
         it('should call deleteFamily when clicking delete button on family without species', () => {
             // Add empty family
             AdminData.data.families.push({ name: 'EmptyFamily' });

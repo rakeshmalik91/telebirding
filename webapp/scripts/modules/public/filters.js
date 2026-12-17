@@ -38,14 +38,21 @@ export function filterAndSortData(filter, params) {
 
     //sighting filter
     if (filter.sighting) {
+        const searchRaw = filter.sighting;
+        const isExactPhrase = searchRaw.startsWith('"') && searchRaw.endsWith('"') && searchRaw.length > 1;
+        const search = isExactPhrase ? searchRaw.slice(1, -1) : searchRaw;
         filteredSightings = filteredSightings.filter(b => {
             const name = b.species?.name || '';
             const family = b.species?.family || '';
             const tags = b.species?.tags || [];
-            return Util.tagMatchesSubstring(name, filter.sighting)
-                || Util.tagMatches(name, filter.sighting)
-                || (family && (Util.tagMatches(family, filter.sighting) || Util.tagMatchesSubstring(family, filter.sighting)))
-                || (tags.length > 0 && tags.some(t => Util.tagMatches(t, filter.sighting) || Util.tagMatchesSubstring(t, filter.sighting)));
+            if (isExactPhrase) {
+                return Util.tagMatches(name, search)
+                    || (tags.length > 0 && tags.some(t => Util.tagMatches(t, search)));
+            }
+            return Util.tagMatchesSubstring(name, search)
+                || Util.tagMatches(name, search)
+                || (family && (Util.tagMatches(family, search) || Util.tagMatchesSubstring(family, search)))
+                || (tags.length > 0 && tags.some(t => Util.tagMatches(t, search) || Util.tagMatchesSubstring(t, search)));
         });
     }
 

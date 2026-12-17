@@ -71,6 +71,7 @@
             "key": "andaman-boobook",
             "name": "Andaman Boobook",
             "tags": [
+                "Andaman Endemic",
                 "Andaman Hawk-owl",
                 "Boobook",
                 "Hawk-owl",
@@ -79,34 +80,37 @@
                 "Raptor"
             ],
             "family": "Owls",
-            "ebird_code": "andhao1",
-            "latin_name": "ninox affinis"
+            "latin_name": "ninox affinis",
+            "ebird_code": "andhao1"
         },
         "andaman-bulbul": {
             "key": "andaman-bulbul",
             "name": "Andaman Bulbul",
             "tags": [
+                "Andaman Endemic",
                 "Bulbul"
             ],
             "family": "Bulbuls",
-            "ebird_code": "andbul1",
-            "latin_name": "microtarsus fuscoflavescens"
+            "latin_name": "microtarsus fuscoflavescens",
+            "ebird_code": "andbul1"
         },
         "andaman-coucal": {
             "key": "andaman-coucal",
             "name": "Andaman Coucal",
             "tags": [
+                "Andaman Endemic",
                 "Coucal",
                 "Cuckoo"
             ],
             "family": "Cuckoos",
-            "ebird_code": "andcou1",
-            "latin_name": "centropus andamanensis"
+            "latin_name": "centropus andamanensis",
+            "ebird_code": "andcou1"
         },
         "andaman-crake": {
             "key": "andaman-crake",
             "name": "Andaman Crake",
             "tags": [
+                "Andaman Endemic",
                 "Crake"
             ],
             "family": "Rails, Gallinules, and Coots",
@@ -117,6 +121,7 @@
             "key": "andaman-cuckoo-dove",
             "name": "Andaman Cuckoo-Dove",
             "tags": [
+                "Andaman Endemic",
                 "Cuckoo-Dove",
                 "Dove",
                 "Pigeon"
@@ -130,6 +135,7 @@
             "name": "Andaman Cuckooshrike",
             "tags": [
                 "Andaman Cuckoo-shrike",
+                "Andaman Endemic",
                 "Cuckoo-shrike",
                 "Cuckooshrike"
             ],
@@ -141,39 +147,43 @@
             "key": "andaman-drongo",
             "name": "Andaman Drongo",
             "tags": [
+                "Andaman Endemic",
                 "Drongo"
             ],
             "family": "Drongos",
-            "ebird_code": "anddro1",
-            "latin_name": "dicrurus andamanensis"
+            "latin_name": "dicrurus andamanensis",
+            "ebird_code": "anddro1"
         },
         "andaman-flowerpecker": {
             "key": "andaman-flowerpecker",
             "name": "Andaman Flowerpecker",
             "tags": [
+                "Andaman Endemic",
                 "Flowerpecker"
             ],
             "family": "Flowerpeckers",
-            "ebird_code": "andflo1",
-            "latin_name": "dicaeum virescens"
+            "latin_name": "dicaeum virescens",
+            "ebird_code": "andflo1"
         },
         "andaman-green-pigeon": {
             "key": "andaman-green-pigeon",
             "name": "Andaman Green-Pigeon",
             "tags": [
+                "Andaman Endemic",
                 "Dove",
                 "Green Pigeon",
                 "Pigeon"
             ],
             "family": "Pigeons and Doves",
-            "ebird_code": "pomgrp4",
-            "latin_name": "treron chloropterus"
+            "latin_name": "treron chloropterus",
+            "ebird_code": "pomgrp4"
         },
         "andaman-masked-owl": {
             "key": "andaman-masked-owl",
             "name": "Andaman Masked-Owl",
             "tags": [
                 "Andaman Barn Owl",
+                "Andaman Endemic",
                 "Barn Owl",
                 "Bird of Prey",
                 "Masked Owl",
@@ -182,26 +192,28 @@
                 "Raptor"
             ],
             "family": "Barn-Owls",
-            "ebird_code": "barowl5",
-            "latin_name": "tyto deroepstorffi"
+            "latin_name": "tyto deroepstorffi",
+            "ebird_code": "barowl5"
         },
         "andaman-nightjar": {
             "key": "andaman-nightjar",
             "name": "Andaman Nightjar",
             "tags": [
+                "Andaman Endemic",
                 "Bird of Prey",
                 "Nightjar",
                 "Nocturnal",
                 "Raptor"
             ],
             "family": "Nightjars and Allies",
-            "ebird_code": "andnig1",
-            "latin_name": "caprimulgus andamanicus"
+            "latin_name": "caprimulgus andamanicus",
+            "ebird_code": "andnig1"
         },
         "andaman-scops-owl": {
             "key": "andaman-scops-owl",
             "name": "Andaman Scops-Owl",
             "tags": [
+                "Andaman Endemic",
                 "Bird of Prey",
                 "Nocturnal",
                 "Owl",
@@ -209,13 +221,14 @@
                 "Scops Owl"
             ],
             "family": "Owls",
-            "ebird_code": "ansowl1",
-            "latin_name": "otus balli"
+            "latin_name": "otus balli",
+            "ebird_code": "ansowl1"
         },
         "andaman-serpent-eagle": {
             "key": "andaman-serpent-eagle",
             "name": "Andaman Serpent-Eagle",
             "tags": [
+                "Andaman Endemic",
                 "Bird of Prey",
                 "Crested Serpent Eagle",
                 "Eagle",
@@ -223,24 +236,26 @@
                 "Serpent Eagle"
             ],
             "family": "Hawks, Eagles, and Kites",
-            "ebird_code": "anseag1",
-            "latin_name": "spilornis elgini"
+            "latin_name": "spilornis elgini",
+            "ebird_code": "anseag1"
         },
         "andaman-shama": {
             "key": "andaman-shama",
             "name": "Andaman Shama",
             "tags": [
+                "Andaman Endemic",
                 "Robin",
                 "Shama"
             ],
             "family": "Old World Flycatchers",
-            "ebird_code": "andsha1",
-            "latin_name": "copsychus albiventris"
+            "latin_name": "copsychus albiventris",
+            "ebird_code": "andsha1"
         },
         "andaman-teal": {
             "key": "andaman-teal",
             "name": "Andaman Teal",
             "tags": [
+                "Andaman Endemic",
                 "Duck",
                 "Teal"
             ],
@@ -252,16 +267,18 @@
             "key": "andaman-treepie",
             "name": "Andaman Treepie",
             "tags": [
+                "Andaman Endemic",
                 "Treepie"
             ],
             "family": "Crows, Jays, and Magpies",
-            "ebird_code": "andtre1",
-            "latin_name": "dendrocitta bayleii"
+            "latin_name": "dendrocitta bayleii",
+            "ebird_code": "andtre1"
         },
         "andaman-wood-pigeon": {
             "key": "andaman-wood-pigeon",
             "name": "Andaman Wood-Pigeon",
             "tags": [
+                "Andaman Endemic",
                 "Dove",
                 "Pigeon",
                 "Wood-Pigeon"
@@ -274,11 +291,12 @@
             "key": "andaman-woodpecker",
             "name": "Andaman Woodpecker",
             "tags": [
+                "Andaman Endemic",
                 "Woodpecker"
             ],
             "family": "Woodpeckers",
-            "ebird_code": "andwoo1",
-            "latin_name": "dryocopus hodgei"
+            "latin_name": "dryocopus hodgei",
+            "ebird_code": "andwoo1"
         },
         "arctic-warbler": {
             "key": "arctic-warbler",
@@ -325,7 +343,8 @@
             "key": "ashy-headed-laughingthrush",
             "name": "Ashy-headed Laughingthrush",
             "tags": [
-                "Laughingthrush"
+                "Laughingthrush",
+                "Sri Lanka Endemic"
             ],
             "family": "Laughingthrushes and Allies",
             "latin_name": "argya cinereifrons",
@@ -788,7 +807,8 @@
             "key": "black-capped-bulbul",
             "name": "Black-capped Bulbul",
             "tags": [
-                "Bulbul"
+                "Bulbul",
+                "Sri Lanka Endemic"
             ],
             "family": "Bulbuls",
             "latin_name": "rubigula melanictera",
@@ -1323,7 +1343,8 @@
             "name": "Sri Lanka Blue-Magpie",
             "tags": [
                 "Blue Magpie",
-                "Magpie"
+                "Magpie",
+                "Sri Lanka Endemic"
             ],
             "family": "Crows, Jays, and Magpies",
             "latin_name": "urocissa ornata",
@@ -1644,7 +1665,8 @@
             "key": "brown-capped-babbler",
             "name": "Brown-capped Babbler",
             "tags": [
-                "Babbler"
+                "Babbler",
+                "Sri Lanka Endemic"
             ],
             "family": "Ground Babblers and Allies",
             "latin_name": "pellorneum fuscocapillus",
@@ -1910,7 +1932,8 @@
             "name": "Chestnut-backed Owlet",
             "tags": [
                 "Owl",
-                "Owlet"
+                "Owlet",
+                "Sri Lanka Endemic"
             ],
             "family": "Owls",
             "latin_name": "glaucidium castanotum",
@@ -2073,7 +2096,7 @@
                 "Great Tit",
                 "Tit"
             ],
-            "family": "Tits",
+            "family": "Tits, Chickadees, and Titmice",
             "latin_name": "parus cinereus",
             "ebird_code": "gretit2"
         },
@@ -2611,7 +2634,8 @@
             "key": "crimson-backed-flameback",
             "name": "Crimson-backed Flameback",
             "tags": [
-                "Flameback"
+                "Flameback",
+                "Sri Lanka Endemic"
             ],
             "family": "Woodpeckers",
             "latin_name": "chrysocolaptes stricklandi",
@@ -2631,7 +2655,8 @@
             "key": "crimson-fronted-barbet",
             "name": "Crimson-fronted Barbet",
             "tags": [
-                "Barbet"
+                "Barbet",
+                "Sri Lanka Endemic"
             ],
             "family": "Asian Barbets",
             "latin_name": "psilopogon rubricapillus",
@@ -2796,7 +2821,8 @@
             "name": "Dull-blue Flycatcher",
             "tags": [
                 "Dull Blue Flycatcher",
-                "Flycatcher"
+                "Flycatcher",
+                "Sri Lanka Endemic"
             ],
             "family": "Old World Flycatchers",
             "latin_name": "eumyias sordidus",
@@ -3846,7 +3872,8 @@
             "key": "green-billed-coucal",
             "name": "Green-billed Coucal",
             "tags": [
-                "Coucal"
+                "Coucal",
+                "Sri Lanka Endemic"
             ],
             "family": "Cuckoos",
             "latin_name": "centropus chlororhynchos",
@@ -4517,6 +4544,7 @@
             "key": "humes-boobook",
             "name": "Hume's Boobook",
             "tags": [
+                "Andaman Endemic",
                 "Boobook",
                 "Hawk-owl",
                 "Hume's Hawk-owl",
@@ -4525,8 +4553,8 @@
                 "Raptor"
             ],
             "family": "Owls",
-            "ebird_code": "brnhao3",
-            "latin_name": "ninox obscura"
+            "latin_name": "ninox obscura",
+            "ebird_code": "brnhao3"
         },
         "humes-lark": {
             "key": "humes-lark",
@@ -5158,7 +5186,8 @@
             "name": "Layard's Parakeet",
             "tags": [
                 "Parakeet",
-                "Parrot"
+                "Parrot",
+                "Sri Lanka Endemic"
             ],
             "family": "Old World Parrots",
             "latin_name": "psittacula calthrapae",
@@ -5864,6 +5893,7 @@
             "key": "nicobar-hooded-pitta",
             "name": "Nicobar Hooded Pitta",
             "tags": [
+                "Nicobar Endemic",
                 "Nicobar Hooded-Pitta",
                 "Pitta"
             ],
@@ -5877,6 +5907,7 @@
             "tags": [
                 "Dove",
                 "Imperial Pigeon",
+                "Nicobar Endemic",
                 "Nicobar Imperial Pigeon",
                 "Pigeon"
             ],
@@ -5889,7 +5920,8 @@
             "name": "Nicobar Jungle Flycatcher",
             "tags": [
                 "Flycatcher",
-                "Jungle Flycatcher"
+                "Jungle Flycatcher",
+                "Nicobar Endemic"
             ],
             "family": "Old World Flycatchers",
             "latin_name": "cyornis nicobaricus",
@@ -5900,6 +5932,7 @@
             "name": "Nicobar Megapode",
             "tags": [
                 "Megapode",
+                "Nicobar Endemic",
                 "Nicobar Scrubfowl",
                 "Scrubfowl"
             ],
@@ -5911,6 +5944,7 @@
             "key": "nicobar-parakeet",
             "name": "Nicobar Parakeet",
             "tags": [
+                "Nicobar Endemic",
                 "Parakeet"
             ],
             "family": "Old World Parrots",
@@ -5933,6 +5967,7 @@
             "name": "Nicobar Scops-Owl",
             "tags": [
                 "Bird of Prey",
+                "Nicobar Endemic",
                 "Nocturnal",
                 "Raptor",
                 "Scops-Owl"
@@ -5947,6 +5982,7 @@
             "tags": [
                 "Bird of Prey",
                 "Eagle",
+                "Nicobar Endemic",
                 "Nicobar Serpent Eagle",
                 "Raptor"
             ],
@@ -6100,7 +6136,8 @@
             "name": "Orange-billed Babbler",
             "tags": [
                 "Babbler",
-                "Laughingthrush"
+                "Laughingthrush",
+                "Sri Lanka Endemic"
             ],
             "family": "Laughingthrushes and Allies",
             "latin_name": "argya rufescens",
@@ -6767,7 +6804,8 @@
             "key": "red-backed-flameback",
             "name": "Red-backed Flameback",
             "tags": [
-                "Flameback"
+                "Flameback",
+                "Sri Lanka Endemic"
             ],
             "family": "Woodpeckers",
             "latin_name": "dinopium psarodes",
@@ -6858,7 +6896,8 @@
             "key": "red-faced-malkoha",
             "name": "Red-faced Malkoha",
             "tags": [
-                "Malkoha"
+                "Malkoha",
+                "Sri Lanka Endemic"
             ],
             "family": "Cuckoos",
             "latin_name": "phaenicophaeus pyrrhocephalus",
@@ -6976,7 +7015,7 @@
                 "European/African/Eastern Red-rumped Swallow",
                 "Swallow"
             ],
-            "family": "Swallows & Martins",
+            "family": "Swallows",
             "latin_name": "cecropis rufula/melanocrissus/daurica",
             "ebird_code": "rerswa1"
         },
@@ -7640,7 +7679,8 @@
                 "Owl",
                 "Raptor",
                 "Scops Owl",
-                "Serendib Scops Owl"
+                "Serendib Scops Owl",
+                "Sri Lanka Endemic"
             ],
             "family": "Owls",
             "latin_name": "otus thilohoffmanni",
@@ -7956,6 +7996,7 @@
             "key": "spot-winged-thrush",
             "name": "Spot-winged Thrush",
             "tags": [
+                "Sri Lanka Endemic",
                 "Thrush"
             ],
             "family": "Thrushes and Allies",
@@ -8065,6 +8106,8 @@
             "name": "Sri Lanka Bush Warbler",
             "tags": [
                 "Bush Warbler",
+                "Sri Lanka Endemic",
+                "Sri Lanka Warbler",
                 "Warbler"
             ],
             "family": "Grassbirds and Allies",
@@ -8075,7 +8118,8 @@
             "key": "sri-lanka-drongo",
             "name": "Sri Lanka Drongo",
             "tags": [
-                "Drongo"
+                "Drongo",
+                "Sri Lanka Endemic"
             ],
             "family": "Drongos",
             "latin_name": "dicrurus lophorinus",
@@ -8087,6 +8131,7 @@
             "tags": [
                 "Gray Hornbill",
                 "Hornbill",
+                "Sri Lanka Endemic",
                 "Sri Lankan Gray Hornbill"
             ],
             "family": "Hornbills",
@@ -8100,6 +8145,7 @@
                 "Dove",
                 "Green Pigeon",
                 "Pigeon",
+                "Sri Lanka Endemic",
                 "Sri Lanka Green Pigeon"
             ],
             "family": "Pigeons and Doves",
@@ -8112,6 +8158,7 @@
             "tags": [
                 "Hanging-Parrot",
                 "Parrot",
+                "Sri Lanka Endemic",
                 "Sri Lankan Hanging Parrot"
             ],
             "family": "Old World Parrots",
@@ -8126,6 +8173,7 @@
                 "Fowl",
                 "Junglefowl",
                 "Pheasant",
+                "Sri Lanka Endemic",
                 "Sri Lankan Junglefowl"
             ],
             "family": "Pheasants, Grouse, and Allies",
@@ -8137,6 +8185,7 @@
             "name": "Sri Lanka Myna",
             "tags": [
                 "Myna",
+                "Sri Lanka Endemic",
                 "Starling"
             ],
             "family": "Starlings",
@@ -8148,7 +8197,8 @@
             "name": "Sri Lanka Scimitar-Babbler",
             "tags": [
                 "Babbler",
-                "Scimitar-Babbler"
+                "Scimitar-Babbler",
+                "Sri Lanka Endemic"
             ],
             "family": "Tree-Babblers, Scimitar-Babblers, and Allies",
             "latin_name": "pomatorhinus melanurus",
@@ -8158,7 +8208,8 @@
             "key": "sri-lanka-shama",
             "name": "Sri Lanka Shama",
             "tags": [
-                "Shama"
+                "Shama",
+                "Sri Lanka Endemic"
             ],
             "family": "Old World Flycatchers",
             "latin_name": "copsychus leggei",
@@ -8170,6 +8221,7 @@
             "tags": [
                 "Fowl",
                 "Spurfowl",
+                "Sri Lanka Endemic",
                 "Sri Lankan Spurfowl"
             ],
             "family": "Pheasants, Grouse, and Allies",
@@ -8180,16 +8232,29 @@
             "key": "sri-lanka-swallow",
             "name": "Sri Lanka Swallow",
             "tags": [
+                "Sri Lanka Endemic",
                 "Swallow"
             ],
             "family": "Swallows",
             "latin_name": "cecropis hyperythra",
             "ebird_code": "srlswa1"
         },
+        "sri-lanka-thrush": {
+            "key": "sri-lanka-thrush",
+            "name": "Sri Lanka Thrush",
+            "tags": [
+                "Sri Lanka Endemic",
+                "Thrush"
+            ],
+            "family": "Thrushes and Allies",
+            "latin_name": "zoothera imbricata",
+            "ebird_code": "scathr5"
+        },
         "sri-lanka-whistling-thrush": {
             "key": "sri-lanka-whistling-thrush",
             "name": "Sri Lanka Whistling-Thrush",
             "tags": [
+                "Sri Lanka Endemic",
                 "Sri Lanka Whistling Thrush",
                 "Thrush"
             ],
@@ -8201,6 +8266,7 @@
             "key": "sri-lanka-white-eye",
             "name": "Sri Lanka White-eye",
             "tags": [
+                "Sri Lanka Endemic",
                 "White-eye"
             ],
             "family": "White-eyes, Yuhinas, and Allies",
@@ -8213,6 +8279,7 @@
             "tags": [
                 "Dove",
                 "Pigeon",
+                "Sri Lanka Endemic",
                 "Wood-Pigeon"
             ],
             "family": "Pigeons and Doves",
@@ -8223,6 +8290,7 @@
             "key": "sri-lanka-woodshrike",
             "name": "Sri Lanka Woodshrike",
             "tags": [
+                "Sri Lanka Endemic",
                 "Woodshrike"
             ],
             "family": "Vangas, Helmetshrikes, and Allies",
@@ -9185,8 +9253,8 @@
                 "Bulbul"
             ],
             "family": "Bulbuls",
-            "ebird_code": "whebul1",
-            "latin_name": "pycnonotus leucotis"
+            "latin_name": "pycnonotus leucotis",
+            "ebird_code": "whebul1"
         },
         "white-eyed-buzzard": {
             "key": "white-eyed-buzzard",
@@ -9204,6 +9272,7 @@
             "key": "white-faced-starling",
             "name": "White-faced Starling",
             "tags": [
+                "Sri Lanka Endemic",
                 "Starling"
             ],
             "family": "Starlings",
@@ -9214,11 +9283,12 @@
             "key": "white-headed-starling",
             "name": "White-headed Starling",
             "tags": [
+                "Andaman Endemic",
                 "Starling"
             ],
             "family": "Starlings",
-            "ebird_code": "whhsta2",
-            "latin_name": "sturnia erythropygia"
+            "latin_name": "sturnia erythropygia",
+            "ebird_code": "whhsta2"
         },
         "white-naped-yuhina": {
             "key": "white-naped-yuhina",
@@ -9353,7 +9423,8 @@
             "name": "White-throated Flowerpecker",
             "tags": [
                 "Flowerpecker",
-                "Legge's Flowerpecker"
+                "Legge's Flowerpecker",
+                "Sri Lanka Endemic"
             ],
             "family": "Flowerpeckers",
             "latin_name": "pachyglossa vincens",
@@ -9551,7 +9622,8 @@
             "key": "yellow-eared-bulbul",
             "name": "Yellow-eared Bulbul",
             "tags": [
-                "Bulbul"
+                "Bulbul",
+                "Sri Lanka Endemic"
             ],
             "family": "Bulbuls",
             "latin_name": "pycnonotus penicillatus",
@@ -9593,7 +9665,8 @@
             "key": "yellow-fronted-barbet",
             "name": "Yellow-fronted Barbet",
             "tags": [
-                "Barbet"
+                "Barbet",
+                "Sri Lanka Endemic"
             ],
             "family": "Asian Barbets",
             "latin_name": "psilopogon flavifrons",
