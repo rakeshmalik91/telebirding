@@ -1618,12 +1618,14 @@
             "key": "brown-backed-needletail",
             "name": "Brown-backed Needletail",
             "tags": [
+                "Brown-backed Spinetail",
                 "Needletail",
+                "Spinetail",
                 "Swift"
             ],
             "family": "Swifts",
-            "ebird_code": "brbnee1",
-            "latin_name": "hirundapus giganteus"
+            "latin_name": "hirundapus giganteus",
+            "ebird_code": "brbnee1"
         },
         "brown-boobook": {
             "key": "brown-boobook",

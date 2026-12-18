@@ -2062,7 +2062,21 @@
                             "name": "Sinharaja Forest Reserve",
                             "lat": 6.4011,
                             "lng": 80.5026,
-                            "radius": 26
+                            "radius": 26,
+                            "places": {
+                                "Jansen's Bungalow": {
+                                    "name": "Jansen's Bungalow",
+                                    "lat": 6.4011,
+                                    "lng": 80.5026,
+                                    "radius": 20
+                                },
+                                "Martin's Lodge": {
+                                    "name": "Martin's Lodge",
+                                    "lat": 6.4011,
+                                    "lng": 80.5026,
+                                    "radius": 20
+                                }
+                            }
                         }
                     }
                 },

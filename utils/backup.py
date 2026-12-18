@@ -1,15 +1,103 @@
 import urllib.request
 import urllib.parse
 import json
+import argparse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 firestoragePath = "https://firebasestorage.googleapis.com/v0/b/telebirding-49623.appspot.com/o/"
 dataDir = "data"
 resourcesDir = ROOT / "webapp" / "resources"
+BUCKET_NAME = "telebirding-49623.appspot.com"
+IMAGE_PREFIXES = ("images/", "featured-images/")
+
+
+def _load_storage_client(credentials_path):
+    """Return an authenticated GCS client, or None if unavailable."""
+    try:
+        from google.cloud import storage
+    except ImportError:
+        return None
+    try:
+        if credentials_path and Path(credentials_path).is_file():
+            return storage.Client.from_service_account_json(str(credentials_path))
+        return storage.Client()
+    except Exception:
+        return None
+
+
+def _build_remote_size_map(client):
+    """List remote image blobs once; return {blob_name: size}."""
+    size_map = {}
+    if client is None:
+        return size_map
+    bucket = client.bucket(BUCKET_NAME)
+    for prefix in IMAGE_PREFIXES:
+        try:
+            for blob in bucket.list_blobs(prefix=prefix):
+                if blob.name.endswith("/"):
+                    continue
+                size_map[blob.name] = blob.size
+        except Exception as e:
+            print(f"Warning: Could not list remote {prefix}: {e}")
+    return size_map
+
+
+def _remote_size(url):
+    """Return the remote Content-Length for a media URL, or None if unknown."""
+    try:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            val = resp.headers.get("Content-Length")
+            return int(val) if val else None
+    except Exception:
+        return None
+
+
+def _download_image(src, dst_path, update_modified, remote_size_map=None):
+    """Download an image unless it exists locally and is unchanged."""
+    if dst_path.is_file() and not update_modified:
+        return
+    media_rel = str(dst_path.relative_to(resourcesDir))
+    if update_modified and dst_path.is_file():
+        remote_size = None
+        if remote_size_map is not None:
+            remote_size = remote_size_map.get(media_rel)
+        else:
+            remote_size = _remote_size(src)
+        if remote_size is not None:
+            local_size = dst_path.stat().st_size
+            if remote_size == local_size:
+                return
+    dst_path.parent.mkdir(parents=True, exist_ok=True)
+    print(f"Downloading {dst_path.relative_to(ROOT)} ...")
+    try:
+        urllib.request.urlretrieve(src, str(dst_path))
+    except Exception as e:
+        print(f"Warning: Could not download {dst_path.relative_to(ROOT)}: {e}")
 
 
 print(f'\nBacking up data and images from Firebase Storage ...\n{"-"*50}\n')
+
+parser = argparse.ArgumentParser(description="Backup data and images from Firebase Storage.")
+parser.add_argument("--update-modified", "-u", action="store_true",
+                    help="Re-download images that exist locally but differ remotely (by size).")
+parser.add_argument("--credentials", default="service-account.json",
+                    help="Path to GCS service-account JSON (default: service-account.json in project root).")
+parser.add_argument("-y", "--yes", action="store_true",
+                    help="Non-interactive: delete unused images without prompting.")
+args, _ = parser.parse_known_args()
+update_modified = args.update_modified
+non_interactive = args.yes
+
+remote_size_map = None
+if update_modified:
+    client = _load_storage_client(args.credentials)
+    if client is not None:
+        remote_size_map = _build_remote_size_map(client)
+        print(f"Got remote sizes for {len(remote_size_map)} image(s).")
+    else:
+        print("Notice: no GCS credentials available; falling back to per-image HEAD checks.")
 
 for mode in ["bird", "insect", "reptile"]:
 	for filename in ["sightings", "species", "families", "likes"]:
@@ -35,13 +123,7 @@ for mode in ["bird", "insect", "reptile"]:
 				if media_rel:
 					src = firestoragePath + media_rel.replace('/', '%2F') + "?alt=media"
 					dst_path = resourcesDir / media_rel
-					if not dst_path.is_file():
-						print(f"Downloading {dst_path.relative_to(ROOT)} ...")
-						dst_path.parent.mkdir(parents=True, exist_ok=True)
-						try:
-							urllib.request.urlretrieve(src, str(dst_path))
-						except Exception as e:
-							print(f"Warning: Could not download {media_rel}: {e}")
+					_download_image(src, dst_path, update_modified, remote_size_map)
 
 # Download places.json
 places_src = firestoragePath + dataDir + "%2Fplaces.json?alt=media"
@@ -85,13 +167,7 @@ if site_data_path.is_file():
 			if media_rel:
 				src = firestoragePath + media_rel.replace('/', '%2F') + "?alt=media"
 				dst_path = resourcesDir / media_rel
-				if not dst_path.is_file():
-					print(f"Downloading {dst_path.relative_to(ROOT)} ...")
-					dst_path.parent.mkdir(parents=True, exist_ok=True)
-					try:
-						urllib.request.urlretrieve(src, str(dst_path))
-					except Exception as e:
-						print(f"Warning: Could not download {media_rel}: {e}")
+				_download_image(src, dst_path, update_modified, remote_size_map)
 	except Exception as e:
 		print(f"Notice: Could not parse site-data.json for media: {e}")
 
@@ -106,13 +182,7 @@ if stories_path.is_file():
 				if img:
 					src = firestoragePath + img.replace('/', '%2F') + "?alt=media"
 					dst_path = resourcesDir / img
-					if not dst_path.is_file():
-						print(f"Downloading {dst_path.relative_to(ROOT)} ...")
-						dst_path.parent.mkdir(parents=True, exist_ok=True)
-						try:
-							urllib.request.urlretrieve(src, str(dst_path))
-						except Exception as e:
-							print(f"Warning: Could not download {img}: {e}")
+					_download_image(src, dst_path, update_modified, remote_size_map)
 	except Exception as e:
 		print(f"Notice: Could not parse stories.json for media: {e}")
 
@@ -246,11 +316,5 @@ def _cleanup_unused_images(root, yes=False, folders=('images',)):
 
 if __name__ == '__main__':
 	# when run as a script, behave as before (download), then run cleanup prompt
-	ROOT = Path(__file__).resolve().parents[1]
-	# allow a -y/--yes flag for non-interactive deletion
-	import sys
-	non_interactive = False
-	if len(sys.argv) > 1 and sys.argv[1] in ('-y', '--yes'):
-		non_interactive = True
-	# run cleanup after downloads
+	# run cleanup after downloads (honors -y/--yes set via argparse above)
 	_cleanup_unused_images(ROOT, yes=non_interactive)
