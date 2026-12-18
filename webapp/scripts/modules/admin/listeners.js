@@ -1,11 +1,16 @@
 import {
     data, syncSightingsData, addSighting, backup, sortByDate, sightingMatches,
-    undoSighting, redoSighting, delayPendingSave, moveSighting, deleteMedia,
-    getMaxPinnedCount, setMaxPinnedCount
+    undoSighting, redoSighting, deleteMedia, commitSightingsChange,
+    delayPendingSave, getMaxPinnedCount, setMaxPinnedCount
 } from './data.js';
+import FirebaseApi from '../firebase-api.js';
 import { showLoader, hideLoader } from '../loader.js?v=20261216_0415';
-import { customConfirm } from './ui.js';
+import { customAlert, customConfirm } from './ui.js';
 import { setupChipInputs } from './chip-input.js';
+import {
+    applyFilters, DEFAULT_FILTERS, FILTER_SLIDERS, renderFilteredImage,
+    renderFilteredData
+} from './image-filters.js';
 
 export function setupDashboardListeners(render, viewState) {
     const doRender = () => {
@@ -56,6 +61,8 @@ export function setupDashboardListeners(render, viewState) {
     // Media Popup logic
     let previewMediaList = [];
     let previewMediaIndex = -1;
+    let $dimsRow = null;
+    let editPanelOpen = false;
 
     function escapePopupHtml(str) {
         if (str === null || str === undefined) return '';
@@ -123,14 +130,24 @@ export function setupDashboardListeners(render, viewState) {
             <div class="media-popup-details-header">
                 <span class="media-popup-details-title">${escapePopupHtml(speciesName)}</span>
                 <span class="media-popup-details-counter">${previewMediaIndex + 1} / ${previewMediaList.length}</span>
+                ${item.type !== 'video' ? `<button type="button" id="media-popup-edit-btn" class="media-popup-edit-btn${editPanelOpen ? ' media-popup-edit-btn-active' : ''}">Edit</button>` : ''}
             </div>
             ${rowsHtml}
         `);
         $details.show();
 
+        if ($dimsRow) {
+            $dimsRow.remove();
+            $dimsRow = null;
+        }
+
         if (item.type !== 'video' && item.src) {
             const img = new Image();
             img.onload = () => {
+                if ($dimsRow) {
+                    $dimsRow.remove();
+                    $dimsRow = null;
+                }
                 const dimRow = $(`
                     <div class="media-popup-detail-row">
                         <span class="media-popup-detail-label">Dimensions</span>
@@ -138,6 +155,7 @@ export function setupDashboardListeners(render, viewState) {
                     </div>
                 `);
                 $body.append(dimRow);
+                $dimsRow = dimRow;
             };
             img.src = item.src;
         }
@@ -154,8 +172,11 @@ export function setupDashboardListeners(render, viewState) {
         } else {
             $("#media-popup-video").attr("src", "");
             $("#media-popup-img").attr("src", item.src).show();
+            initEditForImage($('#media-popup-img'));
         }
         $("#media-popup .media-popup-nav").toggle(previewMediaList.length > 1);
+        $("#media-popup-edit-wrap").hide();
+        editPanelOpen = false;
         renderPreviewDetails(item);
     }
 
@@ -185,6 +206,196 @@ export function setupDashboardListeners(render, viewState) {
                 showPreviewMediaAt(Math.min(deletedIndex, previewMediaList.length - 1));
             }
         });
+    }
+
+    // --- Image Edit Panel (filters) ---
+    let editFilters = { ...DEFAULT_FILTERS };
+    let editRaf = null;
+
+    function cancelEditRaf() {
+        if (editRaf) { cancelAnimationFrame(editRaf); editRaf = null; }
+    }
+
+    function currentEditItem() {
+        if (previewMediaIndex < 0 || previewMediaIndex >= previewMediaList.length) return null;
+        return previewMediaList[previewMediaIndex];
+    }
+
+    function buildEditSliders() {
+        const $container = $('#media-popup-edit-sliders');
+        $container.empty();
+        FILTER_SLIDERS.forEach(s => {
+            const val = editFilters[s.key] !== undefined ? editFilters[s.key] : s.default;
+            const html = `
+                <div class="media-popup-edit-slider" data-filter="${s.key}">
+                    <div class="media-popup-edit-slider-label">
+                        <span>${s.label}</span>
+                        <span class="media-popup-edit-slider-value">${val}</span>
+                    </div>
+                    <input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${val}" data-filter="${s.key}">
+                </div>
+            `;
+            $container.append(html);
+        });
+    }
+
+    function syncEditSliderLabels() {
+        FILTER_SLIDERS.forEach(s => {
+            const $input = $(`#media-popup-edit-sliders input[data-filter="${s.key}"]`);
+            $input.closest('.media-popup-edit-slider').find('.media-popup-edit-slider-value').text(editFilters[s.key]);
+        });
+    }
+
+    // Captured source pixels of the currently-edited image (captured once from the DOM img).
+    let originalImageData = null;
+    let editImgWidth = 0;
+    let editImgHeight = 0;
+
+    function initEditForImage($img) {
+        if (!$img.length || !$img[0]) return;
+
+        if (!$img[0].complete || $img[0].naturalWidth === 0) {
+            $img.one('load.editInit', function () {
+                initEditForImage($img);
+            });
+            return;
+        }
+
+        const src = $img[0].src;
+
+        // Fetch image as blob and load via object URL so canvas reads stay same-origin (no taint).
+        fetch(src)
+            .then(response => response.blob())
+            .then(blob => {
+                const objectUrl = URL.createObjectURL(blob);
+                const loadImg = new Image();
+                loadImg.onload = () => {
+                    const capCanvas = document.createElement('canvas');
+                    const capCtx = capCanvas.getContext('2d', { willReadFrequently: true });
+                    capCanvas.width = loadImg.naturalWidth;
+                    capCanvas.height = loadImg.naturalHeight;
+                    capCtx.drawImage(loadImg, 0, 0);
+                    const srcData = capCtx.getImageData(0, 0, capCanvas.width, capCanvas.height);
+
+                    originalImageData = new Uint8ClampedArray(srcData.data);
+                    editImgWidth = capCanvas.width;
+                    editImgHeight = capCanvas.height;
+
+                    editFilters = { ...DEFAULT_FILTERS };
+                    buildEditSliders();
+                    syncEditSliderLabels();
+                    applyEditPreview();
+
+                    URL.revokeObjectURL(objectUrl);
+                };
+                loadImg.onerror = () => {
+                    URL.revokeObjectURL(objectUrl);
+                    customAlert('Failed to load image for editing.');
+                };
+                loadImg.src = objectUrl;
+            })
+            .catch(() => {
+                customAlert('Failed to load image for editing.');
+            });
+    }
+
+    function openEditPanel() {
+        if (editPanelOpen) return;
+        editPanelOpen = true;
+        $('#media-popup-edit-wrap').show();
+        $('#media-popup-details-body').find('#media-popup-edit-btn').addClass('media-popup-edit-btn-active');
+        initEditForImage($('#media-popup-img'));
+    }
+
+    function closeEditPanel() {
+        if (!editPanelOpen) return;
+        editPanelOpen = false;
+        cancelEditRaf();
+        $('#media-popup-edit-wrap').hide();
+        $('#media-popup-details-body').find('#media-popup-edit-btn').removeClass('media-popup-edit-btn-active');
+        originalImageData = null;
+        editImgWidth = 0;
+        editImgHeight = 0;
+        editFilters = { ...DEFAULT_FILTERS };
+        buildEditSliders();
+        syncEditSliderLabels();
+        const item = currentEditItem();
+        const $img = $('#media-popup-img');
+        if (item && item.src) {
+            $img.attr('src', item.src).show();
+        }
+    }
+
+    function applyEditPreview() {
+        cancelEditRaf();
+        if (!originalImageData || editImgWidth === 0 || editImgHeight === 0) return;
+        editRaf = requestAnimationFrame(() => {
+            const canvas = renderFilteredData(originalImageData, editImgWidth, editImgHeight, editFilters);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            $('#media-popup-img').attr('src', dataUrl).show();
+            editRaf = null;
+        });
+    }
+
+    function saveEdit() {
+        const item = currentEditItem();
+        if (!item || !item.sightingKey || !item.mediaSrc || !originalImageData) return;
+
+        const src = item.mediaSrc;
+        const newSrc = src;
+
+        showLoader('edit-media', 'Applying Edits...');
+        $('#sync-spinner').css('display', 'flex');
+        $('#sync-spinner .sync-text').text('Applying Edits...');
+        $('#sync-spinner-icon').show();
+
+        const canvas = renderFilteredData(originalImageData, editImgWidth, editImgHeight, editFilters);
+        canvas.toBlob((blob) => {
+            if (!blob) {
+                $('#sync-spinner').fadeOut(300);
+                hideLoader('edit-media');
+                return;
+            }
+            // Show placeholder while upload is in progress
+            const $previewImg = $('#media-popup-img');
+            const placeholder = canvas.toDataURL('image/jpeg', 0.4);
+            $previewImg.attr('src', placeholder).show();
+
+            FirebaseApi.getFirebase().storage().ref(newSrc).put(blob).then(() => {
+                return FirebaseApi.getFirebase().storage().ref(newSrc).getDownloadURL();
+            }).then(downloadUrl => {
+                data.sightings.forEach(sighting => {
+                    if (sighting.key !== item.sightingKey) return;
+                    if (!sighting.media) return;
+                    const m = sighting.media.find(m => m.src === src);
+                    if (m) m.src = newSrc;
+                });
+                commitSightingsChange();
+                item.src = downloadUrl;
+                item.mediaSrc = newSrc;
+
+                // Wait for the new uploaded image to finish loading before refreshing preview
+                const newImg = new Image();
+                newImg.onload = () => {
+                    const cacheBusted = downloadUrl + '?v=' + Date.now();
+                    $previewImg.attr('src', cacheBusted).show();
+                    syncSightingsData(0, true);
+                    closeEditPanel();
+                    $('#sync-spinner').fadeOut(300);
+                    hideLoader('edit-media');
+                };
+                newImg.onerror = () => {
+                    customAlert('Failed to load edited image.');
+                    $('#sync-spinner').fadeOut(300);
+                    hideLoader('edit-media');
+                };
+                newImg.src = downloadUrl + '?v=' + Date.now();
+            }).catch(e => {
+                customAlert('Failed to save edits: ' + e.message);
+                $('#sync-spinner').fadeOut(300);
+                hideLoader('edit-media');
+            });
+        }, 'image/jpeg', 0.92);
     }
 
     $('body').off('click.mediaPopup', '.thumbnail').on('click.mediaPopup', '.thumbnail', function(e) {
@@ -224,12 +435,61 @@ export function setupDashboardListeners(render, viewState) {
         deleteCurrentPreviewMedia();
     });
 
+    // --- Image Edit Panel event listeners ---
+    $('#media-popup-details-body').off('click.mediaPopup', '#media-popup-edit-btn').on('click.mediaPopup', '#media-popup-edit-btn', function(e) {
+        e.stopPropagation();
+        openEditPanel();
+    });
+
+    $('#media-popup-edit-reset').off('click.mediaPopup').on('click.mediaPopup', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        editFilters = { ...DEFAULT_FILTERS };
+        buildEditSliders();
+        syncEditSliderLabels();
+        applyEditPreview();
+    });
+
+    $('#media-popup-edit-apply').off('click.mediaPopup').on('click.mediaPopup', function(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        saveEdit();
+    });
+
+    $('#media-popup-edit-sliders').off('input.mediaPopup').on('input.mediaPopup', 'input[type=range]', function(e) {
+        e.stopPropagation();
+        const key = $(this).data('filter');
+        editFilters[key] = Number($(this).val());
+        syncEditSliderLabels();
+        applyEditPreview();
+    });
+
+    // Close edit panel when popup closes or navigates
+    const _closeMediaPopup = closeMediaPopup;
+    closeMediaPopup = function () {
+        closeEditPanel(false);
+        _closeMediaPopup();
+    };
+
+    const _showPreviewMediaAt = showPreviewMediaAt;
+    showPreviewMediaAt = function (index) {
+        closeEditPanel(false);
+        _showPreviewMediaAt(index);
+    };
+
     $(document).off('keydown.mediaPopup').on('keydown.mediaPopup', function(e) {
         const $confirmOverlay = $('#custom-modal-overlay');
         if ($confirmOverlay.length && $confirmOverlay.css('display') !== 'none') return;
         const $popup = $('#media-popup');
         if (!$popup.length || $popup.css('display') === 'none') return;
         if ($(e.target).is('input, textarea, select')) return;
+
+        // If edit panel is open, let Escape close it first
+        if ($('#media-popup-edit-wrap').is(':visible') && e.key === 'Escape') {
+            e.preventDefault();
+            closeEditPanel();
+            return;
+        }
 
         if (e.key === 'ArrowLeft' && previewMediaList.length > 1) {
             e.preventDefault();

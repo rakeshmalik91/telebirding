@@ -42,7 +42,7 @@
 	<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 	<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
 	<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app-check.js"></script>
-	<script type="module" src="scripts/admin.js?v=20261216_0415"></script></script></script>
+	<script type="module" src="scripts/admin.js?v=20261218_0545"></script></script></script>
 
 </head>
 
@@ -620,6 +620,16 @@
 			</div>
 			<div id="media-popup-details" class="media-popup-details" style="display: none;">
 				<div id="media-popup-details-body" class="media-popup-details-body"></div>
+				<div class="media-popup-edit-wrap" id="media-popup-edit-wrap">
+					<div class="media-popup-edit-header">
+						<span class="media-popup-edit-title">Edit Image</span>
+						<button type="button" id="media-popup-edit-reset" class="media-popup-edit-reset">Reset</button>
+					</div>
+					<div class="media-popup-edit-sliders" id="media-popup-edit-sliders"></div>
+					<div class="media-popup-edit-actions">
+						<button type="button" id="media-popup-edit-apply" class="media-popup-edit-apply">Apply & Save</button>
+					</div>
+				</div>
 				<div class="media-popup-details-footer">
 					<button type="button" id="media-popup-delete" class="media-popup-delete-btn" title="Delete media (Delete key)">🗑️ Delete Media</button>
 				</div>
