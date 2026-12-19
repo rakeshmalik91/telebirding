@@ -247,12 +247,12 @@ describe('Admin Listeners Module', () => {
                     <div class="media-popup-overlay"></div>
                     <div class="media-popup-content">
                         <button class="media-popup-close">✕</button>
+                        <button class="media-popup-nav media-popup-prev" style="display:none;">‹</button>
                         <div class="media-popup-stage">
-                            <button class="media-popup-nav media-popup-prev" style="display:none;">‹</button>
                             <img src="" id="media-popup-img" style="display:none;" />
                             <video src="" id="media-popup-video" style="display:none;"></video>
-                            <button class="media-popup-nav media-popup-next" style="display:none;">›</button>
                         </div>
+                        <button class="media-popup-nav media-popup-next" style="display:none;">›</button>
                         <div id="media-popup-details" class="media-popup-details" style="display: none;">
                             <div id="media-popup-details-body" class="media-popup-details-body"></div>
                             <div class="media-popup-details-footer">
