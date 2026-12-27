@@ -1,6 +1,395 @@
 {
     "sightings": [
         {
+            "key": "s1798392389",
+            "species": "paddyfield-pipit",
+            "date": "26-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/paddyfield-pipit-1798392407.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392162",
+            "species": "crested-treeswift",
+            "date": "26-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/crested-treeswift-1798392271.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/crested-treeswift-1798392279.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392065",
+            "species": "taiga-flycatcher",
+            "date": "26-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/taiga-flycatcher-1798392080.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "gender": "F",
+            "rating": "3"
+        },
+        {
+            "key": "s1798392318",
+            "species": "eurasian-kestrel",
+            "date": "25-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/eurasian-kestrel-1798392329.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "2",
+            "gender": "F"
+        },
+        {
+            "key": "s1798392292",
+            "species": "bonellis-eagle",
+            "date": "25-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "unconfirmed": true,
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/bonellis-eagle-1798392302.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392134",
+            "species": "asian-palm-swift",
+            "date": "25-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/asian-palm-swift-1798392152.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392112",
+            "species": "white-bellied-drongo",
+            "date": "25-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/white-bellied-drongo-1798392123.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392038",
+            "species": "greenish-warbler",
+            "date": "25-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/greenish-warbler-1798392051.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/greenish-warbler-1798392052.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392423",
+            "species": "common-iora",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/common-iora-1798392447.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392347",
+            "species": "forest-wagtail",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/forest-wagtail-1798392367.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/forest-wagtail-1798392380.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/forest-wagtail-1798392379.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392091",
+            "species": "alexandrine-parakeet",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/alexandrine-parakeet-1798392105.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/alexandrine-parakeet-1798392106.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798392013",
+            "species": "common-kingfisher",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/common-kingfisher-1798392031.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798391954",
+            "species": "rosy-minivet",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/rosy-minivet-1798391996.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "gender": "F",
+            "rating": "3"
+        },
+        {
+            "key": "s1798391910",
+            "species": "rosy-minivet",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/rosy-minivet-1798391951.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "2",
+            "gender": "M"
+        },
+        {
+            "key": "s1798391877",
+            "species": "scarlet-minivet",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/unidentified-1798391888.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/unidentified-1798391900.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "gender": "F",
+            "rating": "3"
+        },
+        {
+            "key": "s1798391841",
+            "species": "scarlet-minivet",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/scarlet-minivet-1798391865.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/scarlet-minivet-1798391874.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "gender": "M",
+            "rating": "3"
+        },
+        {
+            "key": "s1798391728",
+            "species": "blue-eared-kingfisher",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/blue-eared-kingfisher-1798391813.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
             "key": "s1795661410",
             "species": "common-tailorbird",
             "date": "21-11-2026",

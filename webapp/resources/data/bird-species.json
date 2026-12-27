@@ -2632,6 +2632,19 @@
             "ebird_code": "crseag1",
             "latin_name": "spilornis cheela"
         },
+        "crested-treeswift": {
+            "key": "crested-treeswift",
+            "name": "Crested Treeswift",
+            "tags": [
+                "Crested Tree-swift",
+                "Swift",
+                "Tree-swift",
+                "Treeswift"
+            ],
+            "family": "Treeswifts",
+            "latin_name": "hemiprocne coronata",
+            "ebird_code": "cretre1"
+        },
         "crimson-backed-flameback": {
             "key": "crimson-backed-flameback",
             "name": "Crimson-backed Flameback",
@@ -7196,6 +7209,16 @@
             "family": "Old World Parrots",
             "ebird_code": "rorpar",
             "latin_name": "psittacula krameri"
+        },
+        "rosy-minivet": {
+            "key": "rosy-minivet",
+            "name": "Rosy Minivet",
+            "tags": [
+                "Minivet"
+            ],
+            "family": "Cuckooshrikes",
+            "latin_name": "pericrocotus roseus",
+            "ebird_code": "rosmin1"
         },
         "rosy-pipit": {
             "key": "rosy-pipit",

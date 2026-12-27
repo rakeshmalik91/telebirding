@@ -919,6 +919,12 @@
                             "lat": 20.7195,
                             "lng": 86.8619,
                             "radius": 26
+                        },
+                        "Simlipal National Park": {
+                            "name": "Simlipal National Park",
+                            "lat": 21.8046,
+                            "lng": 86.4221,
+                            "radius": 34
                         }
                     }
                 },
