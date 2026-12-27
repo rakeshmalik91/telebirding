@@ -12,8 +12,8 @@ android {
         applicationId = "com.rakeshmalik.telebirding"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 202612270
+        versionName = "2026.12.27"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
