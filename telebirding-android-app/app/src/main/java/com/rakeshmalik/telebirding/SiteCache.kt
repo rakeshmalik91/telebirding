@@ -32,7 +32,7 @@ class SiteCache(private val context: Context) {
         // Number of simultaneous downloads allowed
         private const val MAX_PARALLEL_DOWNLOADS = 25
 
-        private val SHELL_ENTRY_FILES = listOf("index.html", "404.html", "privacy-policy.html")
+        private val SHELL_ENTRY_FILES = listOf("index.html", "about.html", "404.html", "privacy-policy.html")
         private val DATA_ENTRY_FILES = listOf("data/site-data.json", "data/stories.json", "data/places.json")
         private val DATA_TYPES = listOf("sightings", "species", "families", "likes")
         private val MODES = listOf("bird", "insect", "reptile")
@@ -190,7 +190,8 @@ class SiteCache(private val context: Context) {
         files.addAll(SHELL_ENTRY_FILES)
         
         // Add known folders for the early committer
-        // Actually we will crawl index.html to find actual files
+        // Actually we will crawl index.html and about.html to find actual files
+        val iconRegex = """icons/[^"']+\.(?:png|jpg|jpeg|gif|ico|svg|webp)""".toRegex()
         val indexBytes = downloadUrl("$SITE_BASE_URL/index.html")
         if (indexBytes != null) {
             val html = String(indexBytes)
@@ -204,8 +205,13 @@ class SiteCache(private val context: Context) {
             scriptRegex.findAll(html).forEach { files.add(it.groupValues[1]) }
             
             // Extract Icons from html
-            val iconRegex = """icons/[^"']+\.(?:png|jpg|jpeg|gif|ico|svg)""".toRegex()
             iconRegex.findAll(html).forEach { files.add(it.value) }
+        }
+
+        // Extract icons from about.html so the About tab works offline
+        val aboutBytes = downloadUrl("$SITE_BASE_URL/about.html")
+        if (aboutBytes != null) {
+            iconRegex.findAll(String(aboutBytes)).forEach { files.add(it.value) }
         }
 
         // Parse main.js for imports
@@ -218,7 +224,6 @@ class SiteCache(private val context: Context) {
         val constantsJsBytes = downloadUrl("$SITE_BASE_URL/scripts/modules/constants.js")
         if (constantsJsBytes != null) {
             val js = String(constantsJsBytes)
-            val iconRegex = """icons/[^"']+\.(?:png|jpg|jpeg|gif|ico|svg)""".toRegex()
             iconRegex.findAll(js).forEach { files.add(it.value) }
         }
 
@@ -490,7 +495,12 @@ class SiteCache(private val context: Context) {
         val url = if (isFirebase) toFirebaseUrl(relativePath) else "$SITE_BASE_URL/$relativePath"
         val file = File(liveDir, relativePath)
         
-        val bytes = downloadUrl(url)
+        val bytes = try {
+            downloadUrl(url)
+        } catch (e: Exception) {
+            Log.w(TAG, "Lazy load failed for $relativePath: ${e.message}")
+            null
+        }
         if (bytes != null) {
             try {
                 atomicWrite(file, bytes)

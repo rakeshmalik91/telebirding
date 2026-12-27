@@ -16,7 +16,7 @@ This document describes the caching and offline synchronization architecture for
 
 * **`liveDir`**: Active local cache directory served offline to `WebView`.
 * **`stagingDir`**: Temporary workspace for downloading new updates. Files are merged into `liveDir` only after successful download verification.
-* **Shell Files**: Core structural resources (`index.html`, CSS, JS scripts, fonts, UI icons).
+* **Shell Files**: Core structural resources (`index.html`, `about.html`, CSS, JS scripts, fonts, UI icons including `.webp`).
 * **Data Files**: Structured JSON files (`birds.json`, `places.json`, `taxa.json`, `geo/*.json`).
 * **Media Files**: Binary media assets (`images/*.jpg`, `videos/*.mp4`).
 
@@ -26,7 +26,7 @@ This document describes the caching and offline synchronization architecture for
 
 ### 1. First Run (No Local Cache Exists)
 When `SiteCache.hasCachedSite` evaluates to `false`:
-1. **File Discovery**: Parse `index.html` and data endpoints to extract shell and data asset URLs.
+1. **File Discovery**: Parse `index.html`, `about.html`, and data endpoints to extract shell and data asset URLs.
 2. **Download Core Shell & Data**: Download `shellFiles` and `dataFiles` into `stagingDir`.
 3. **Immediate Shell Promotion**: Copy shell and data files into `liveDir` immediately so the UI renders fast while media downloads in the background.
 4. **Media Fetch**: Download referenced media assets (`images/`, `featured-images/`) in background coroutines.
@@ -43,7 +43,7 @@ Triggered automatically on startup or manually via `Swipe-to-Refresh`:
 During active browsing:
 1. `CachedWebViewClient.kt` intercepts all HTTP/HTTPS resource requests.
 2. If resource exists in `liveDir`, serve directly via `FileInputStream` (zero network latency).
-3. If resource is missing from `liveDir`, trigger `lazyDownloadAndCache` to stream network content, cache to `liveDir`, and return stream to `WebView`.
+3. If resource is missing from `liveDir`, trigger `lazyDownloadAndCache` to stream network content, cache to `liveDir`, and return stream to `WebView` (returning `null` gracefully on network failure when offline).
 
 ---
 
