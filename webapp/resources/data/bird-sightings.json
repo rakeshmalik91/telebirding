@@ -16,6 +16,18 @@
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
+                },
+                {
+                    "src": "images/paddyfield-pipit-1798446025.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/paddyfield-pipit-1798446053.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
                 }
             ],
             "rating": "3"
@@ -58,14 +70,26 @@
             "trip_id": "simlipal-2026",
             "media": [
                 {
+                    "src": "images/taiga-flycatcher-1798439772.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
                     "src": "images/taiga-flycatcher-1798392080.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/taiga-flycatcher-1798439812.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
                 }
             ],
-            "gender": "F",
-            "rating": "3"
+            "rating": "3",
+            "plumage": "Immature/Female"
         },
         {
             "key": "s1798392318",
@@ -161,13 +185,13 @@
             "trip_id": "simlipal-2026",
             "media": [
                 {
-                    "src": "images/greenish-warbler-1798392051.jpg",
+                    "src": "images/greenish-warbler-1798392052.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
                 },
                 {
-                    "src": "images/greenish-warbler-1798392052.jpg",
+                    "src": "images/greenish-warbler-1798392051.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
@@ -187,6 +211,12 @@
             "trip_id": "simlipal-2026",
             "media": [
                 {
+                    "src": "images/common-iora-1798458734.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
                     "src": "images/common-iora-1798392447.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
@@ -197,7 +227,7 @@
         },
         {
             "key": "s1798392347",
-            "species": "forest-wagtail",
+            "species": "jungle-owlet",
             "date": "24-12-2026",
             "city": "Simlipal National Park",
             "state": "Odisha",
@@ -207,19 +237,19 @@
             "trip_id": "simlipal-2026",
             "media": [
                 {
-                    "src": "images/forest-wagtail-1798392367.jpg",
+                    "src": "images/jungle-owlet-1798392367.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
                 },
                 {
-                    "src": "images/forest-wagtail-1798392380.jpg",
+                    "src": "images/jungle-owlet-1798392380.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
                 },
                 {
-                    "src": "images/forest-wagtail-1798392379.jpg",
+                    "src": "images/jungle-owlet-1798392379.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
@@ -269,29 +299,14 @@
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
-                }
-            ],
-            "rating": "3"
-        },
-        {
-            "key": "s1798391954",
-            "species": "rosy-minivet",
-            "date": "24-12-2026",
-            "city": "Simlipal National Park",
-            "state": "Odisha",
-            "country": "India",
-            "time_of_day": "Day",
-            "weather": "Sunny",
-            "trip_id": "simlipal-2026",
-            "media": [
+                },
                 {
-                    "src": "images/rosy-minivet-1798391996.jpg",
+                    "src": "images/common-kingfisher-1798463362.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
                 }
             ],
-            "gender": "F",
             "rating": "3"
         },
         {
@@ -314,6 +329,27 @@
             ],
             "rating": "2",
             "gender": "M"
+        },
+        {
+            "key": "s1798391954",
+            "species": "rosy-minivet",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/rosy-minivet-1798391996.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "gender": "F",
+            "rating": "3"
         },
         {
             "key": "s1798391877",
@@ -381,7 +417,13 @@
             "trip_id": "simlipal-2026",
             "media": [
                 {
-                    "src": "images/blue-eared-kingfisher-1798391813.jpg",
+                    "src": "images/blue-eared-kingfisher-1798458549.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                },
+                {
+                    "src": "images/blue-eared-kingfisher-1798458610.jpg",
                     "exif_data": {
                         "camera_model": "S7RV+200600"
                     }
@@ -24279,7 +24321,7 @@
                 }
             ],
             "gender": "M",
-            "rating": 1
+            "rating": "3"
         },
         {
             "key": "s1703048074",
@@ -42308,7 +42350,7 @@
                     }
                 }
             ],
-            "rating": 1
+            "rating": "2"
         },
         {
             "key": "white-wagtail-personata",
