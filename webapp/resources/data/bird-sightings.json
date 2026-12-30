@@ -200,6 +200,27 @@
             "rating": "3"
         },
         {
+            "key": "s1798610585",
+            "species": "indian-peafowl",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/indian-peafowl-1798610631.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "4",
+            "gender": "M"
+        },
+        {
             "key": "s1798392423",
             "species": "common-iora",
             "date": "24-12-2026",

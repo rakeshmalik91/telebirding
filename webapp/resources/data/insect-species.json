@@ -173,6 +173,15 @@
             "family": "Flies",
             "latin_name": "calliphora vicina"
         },
+        "common-castor-butterfly": {
+            "key": "common-castor-butterfly",
+            "name": "Common Castor Butterfly",
+            "tags": [
+                "Butterfly"
+            ],
+            "family": "Butterflies",
+            "latin_name": "ariadne merione"
+        },
         "common-copper-butterfly": {
             "key": "common-copper-butterfly",
             "name": "Common Copper Butterfly",
@@ -199,6 +208,15 @@
             ],
             "family": "Butterflies",
             "latin_name": "ypthima baldus"
+        },
+        "common-grass-yellow-butterfly": {
+            "key": "common-grass-yellow-butterfly",
+            "name": "Common Grass Yellow Butterfly",
+            "tags": [
+                "Butterfly"
+            ],
+            "family": "Butterflies",
+            "latin_name": "eurema hecabe"
         },
         "common-green-bottle-fly": {
             "key": "common-green-bottle-fly",
@@ -246,6 +264,15 @@
                 "Leopard Butterfly"
             ],
             "family": "Butterflies"
+        },
+        "common-pierrot-butterfly": {
+            "key": "common-pierrot-butterfly",
+            "name": "Common Pierrot Butterfly",
+            "tags": [
+                "Butterfly"
+            ],
+            "family": "Butterflies",
+            "latin_name": "castalius rosimon"
         },
         "common-rose-butterfly": {
             "key": "common-rose-butterfly",
@@ -616,6 +643,15 @@
             ],
             "family": "Butterflies",
             "latin_name": "papilio paris"
+        },
+        "peacock-pansy-butterfly": {
+            "key": "peacock-pansy-butterfly",
+            "name": "Peacock Pansy Butterfly",
+            "tags": [
+                "Butterfly"
+            ],
+            "family": "Butterflies",
+            "latin_name": "junonia almana"
         },
         "peninsular-great-mormon": {
             "key": "peninsular-great-mormon",

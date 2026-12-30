@@ -1,6 +1,120 @@
 {
     "sightings": [
         {
+            "key": "s1798614166",
+            "species": "junonia-atlites",
+            "date": "27-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "rating": "3",
+            "media": [
+                {
+                    "src": "images/junonia-atlites-1798614257.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ]
+        },
+        {
+            "key": "s1798614134",
+            "species": "peacock-pansy-butterfly",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "media": [
+                {
+                    "src": "images/peacock-pansy-butterfly-1798614148.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798614112",
+            "species": "common-castor-butterfly",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "media": [
+                {
+                    "src": "images/common-castor-butterfly-1798614126.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798614097",
+            "species": "common-grass-yellow-butterfly",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "media": [
+                {
+                    "src": "images/common-grass-yellow-butterfly-1798614110.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "2"
+        },
+        {
+            "key": "s1798613996",
+            "species": "common-leopard-butterfly",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "media": [
+                {
+                    "src": "images/common-leopard-butterfly-1798614016.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
+            "key": "s1798614065",
+            "species": "common-pierrot-butterfly",
+            "date": "24-12-2026",
+            "city": "Simlipal National Park",
+            "state": "Odisha",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "media": [
+                {
+                    "src": "images/common-pierrot-butterfly-1798614095.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
             "key": "s1796463833",
             "species": "hypolimnas-bolina",
             "date": "05-12-2026",
