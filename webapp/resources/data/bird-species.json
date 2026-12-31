@@ -4545,16 +4545,6 @@
             "ebird_code": "houspa",
             "latin_name": "passer domesticus"
         },
-        "house-swift": {
-            "key": "house-swift",
-            "name": "House Swift",
-            "tags": [
-                "Swift"
-            ],
-            "family": "Swifts",
-            "ebird_code": "houswi1",
-            "latin_name": "apus nipalensis"
-        },
         "humes-boobook": {
             "key": "humes-boobook",
             "name": "Hume's Boobook",
@@ -5474,12 +5464,13 @@
             "key": "little-swift",
             "name": "Little Swift",
             "tags": [
+                "House Swift",
                 "Indian House Swift",
                 "Swift"
             ],
             "family": "Swifts",
-            "ebird_code": "litswi1",
-            "latin_name": "apus affinis"
+            "latin_name": "apus affinis",
+            "ebird_code": "y00960"
         },
         "little-tern": {
             "key": "little-tern",
@@ -5739,19 +5730,6 @@
             "family": "Wagtails and Pipits",
             "latin_name": "anthus pratensis",
             "ebird_code": "meapip1"
-        },
-        "merlin": {
-            "key": "merlin",
-            "name": "Great Lizard-Cuckoo",
-            "tags": [
-                "Bird of Prey",
-                "Hawk",
-                "Merlin",
-                "Raptor"
-            ],
-            "family": "Cuckoos",
-            "latin_name": "coccyzus merlini",
-            "ebird_code": "grelic1"
         },
         "mistle-thrush": {
             "key": "mistle-thrush",

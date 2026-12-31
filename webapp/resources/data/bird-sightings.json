@@ -1,6 +1,26 @@
 {
     "sightings": [
         {
+            "key": "s1798885195",
+            "species": "asian-palm-swift",
+            "date": "01-01-2027",
+            "city": "Jaipur",
+            "state": "West Bengal",
+            "country": "India",
+            "time_of_day": "Day",
+            "weather": "Sunny",
+            "trip_id": "simlipal-2026",
+            "media": [
+                {
+                    "src": "images/unidentified-1798885231.jpg",
+                    "exif_data": {
+                        "camera_model": "S7RV+200600"
+                    }
+                }
+            ],
+            "rating": "3"
+        },
+        {
             "key": "s1798392389",
             "species": "paddyfield-pipit",
             "date": "26-12-2026",
@@ -27818,7 +27838,7 @@
                     }
                 }
             ],
-            "rating": 1,
+            "rating": "1",
             "trip_id": "khichan-2023"
         },
         {
@@ -33724,7 +33744,7 @@
         },
         {
             "key": "s1662518262",
-            "species": "house-swift",
+            "species": "little-swift",
             "date": "07-09-2022",
             "place": "Nabanna",
             "city": "Howrah",
@@ -33732,25 +33752,25 @@
             "country": "India",
             "media": [
                 {
-                    "src": "images/house-swift-1662522451.jpg",
+                    "src": "images/little-swift-1662522451.jpg",
                     "exif_data": {
                         "camera_model": "S6400+200600"
                     }
                 },
                 {
-                    "src": "images/house-swift-1662522502.jpg",
+                    "src": "images/little-swift-1662522502.jpg",
                     "exif_data": {
                         "camera_model": "S6400+200600"
                     }
                 },
                 {
-                    "src": "images/house-swift-1662653622.jpg",
+                    "src": "images/little-swift-1662653622.jpg",
                     "exif_data": {
                         "camera_model": "S6400+200600"
                     }
                 },
                 {
-                    "src": "images/house-swift-1662608318.jpg",
+                    "src": "images/little-swift-1662608318.jpg",
                     "exif_data": {
                         "camera_model": "S6400+200600"
                     }
