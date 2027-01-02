@@ -586,6 +586,12 @@ describe('Public Rendering', () => {
             Rendering.fillStats(0, false, () => ({ date: '2023' }));
             expect($('.new-species-count').parent().css('display')).not.toBe('none');
         });
+
+        it('should show new-species-count when trip filter is active', () => {
+            Rendering.fillStats(0, false, () => ({ trip_id: 'andaman-2026' }));
+            expect($('.new-species-count').parent().css('display')).not.toBe('none');
+            expect($('.new-species-count').html()).toBe('1');
+        });
     });
 
     describe('renderStories', () => {

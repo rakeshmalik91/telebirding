@@ -747,6 +747,21 @@ describe('Filters Module', () => {
             expect(State.tripIdFilter).toBeNull();
         });
 
+        it('should keep the lifer filter active when filtering a trip', () => {
+            State.data.sightings = [
+                { key: 's1', species: { name: 'Lifer' }, trip_id: 'andaman-2026', newSpecies: true, date: 1, index: 1 },
+                { key: 's2', species: { name: 'Seen before' }, trip_id: 'andaman-2026', newSpecies: false, date: 2, index: 2 },
+                { key: 's3', species: { name: 'Other trip lifer' }, trip_id: 'sri-lanka-2026', newSpecies: true, date: 3, index: 3 }
+            ];
+            State.newSpeciesFilter = true;
+            Filters.setFilter('trip_id', 'andaman-2026');
+
+            Filters.filterAndSortData(Filters.getFilters());
+
+            expect(State.newSpeciesFilter).toBe(true);
+            expect(State.data.filteredSightings.map(s => s.key)).toEqual(['s1']);
+        });
+
         it('should format trip_id into readable display text and update/clear the trip badge', () => {
             expect(Filters.formatTripIdForDisplay('andaman-feb-mar-2026')).toBe('Andaman, Feb-Mar 2026');
             expect(Filters.formatTripIdForDisplay('lrk-nalsarovar-jan-2026')).toBe('LRK Nalsarovar, Jan 2026');

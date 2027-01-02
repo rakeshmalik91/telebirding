@@ -20,10 +20,11 @@ export function filterAndSortData(filter, params) {
     State.data.filter = JSON.parse(JSON.stringify(filter));
     State.data.sort = JSON.parse(JSON.stringify(State.sort));
 
+    const tripIdFilter = (params && params.trip_id !== undefined ? params.trip_id : (filter && filter.trip_id)) || State.tripIdFilter || '';
     let filteredSightings = State.data.sightings;
 
     //filter only new species
-    if (!filter.date && !filter.place) {
+    if (!filter.date && !filter.place && !tripIdFilter) {
         State.updateNewSpeciesFilter(false);
         setNewSpeciesFilterState();
     }
@@ -79,7 +80,6 @@ export function filterAndSortData(filter, params) {
     }
 
     //trip_id filter (URL/state only, not visible as filter on UI)
-    const tripIdFilter = (params && params.trip_id !== undefined ? params.trip_id : (filter && filter.trip_id)) || State.tripIdFilter || '';
     if (tripIdFilter) {
         const tripIdLower = String(tripIdFilter).trim().toLowerCase();
         filteredSightings = filteredSightings.filter(b => b.trip_id && String(b.trip_id).trim().toLowerCase() === tripIdLower);

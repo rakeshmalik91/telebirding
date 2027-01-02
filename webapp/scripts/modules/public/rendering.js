@@ -457,7 +457,7 @@ export function fillStats(ratingFilter, newSpeciesFilter, getFilters) {
     }
 
     let filters = getFilters();
-    if (filters.date || filters.place) {
+    if (filters.date || filters.place || filters.trip_id) {
         $(".new-species-count").parent().show();
         $(".new-species-count").html(State.data.filteredSightings.filter(b => b.newSpecies).length);
     } else {
