@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telebirding — Rakesh's Bird Watching &amp; Photography Blog</title>
+<meta name="description" content="A personal bird watching blog and visual diary documenting bird sightings, field stories, photography, and maps from across the Indian subcontinent.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rakeshmalik91.github.io/telebirding/">
+<meta property="og:title" content="Telebirding — Rakesh's Bird Watching &amp; Photography Blog">
+<meta property="og:description" content="A personal bird watching blog and visual diary documenting bird sightings, field stories, photography, and maps from across the Indian subcontinent.">
+<meta property="og:image" content="https://rakeshmalik91.github.io/telebirding/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telebirding — Rakesh's Bird Watching &amp; Photography Blog">
+<meta name="twitter:description" content="A personal bird watching blog and visual diary documenting bird sightings, field stories, photography, and maps from across the Indian subcontinent.">
+<meta name="twitter:image" content="https://rakeshmalik91.github.io/telebirding/assets/social-preview.png">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #121722;
+    --surface-2: #182030;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-2: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; line-height: 1.65; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 26px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; color: #fff; }
+  .brand img { width: 38px; height: 38px; border-radius: 9px; }
+  nav { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: #fff; text-decoration: none; }
+
+  .hero { padding: 56px 0 36px; text-align: center; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--accent-2); font-size: 12px; font-weight: 600; margin-bottom: 18px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 0 auto 16px; max-width: 740px; letter-spacing: -0.02em; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 650px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); background: var(--surface); color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #052e16; }
+  .btn:hover { filter: brightness(1.08); text-decoration: none; }
+
+  .feature-photo { margin: 40px auto 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); background: var(--surface); }
+  .banner { margin: 36px auto 0; max-width: 820px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5); background: var(--surface); }
+  .banner img { width: 100%; display: block; }
+  .feature-photo img { width: 100%; display: block; object-fit: cover; max-height: 520px; }
+  .feature-photo figcaption { padding: 12px 18px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--border); }
+
+  section { padding: 52px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin: 0 0 10px; letter-spacing: -0.015em; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 660px; }
+  .prose { color: #cbd5e1; max-width: 720px; font-size: 15.5px; }
+  .prose p { margin: 0 0 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; color: #fff; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  footer { padding: 34px 0 46px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/icon.png" alt="Telebirding">
+      <span>Telebirding</span>
+    </div>
+    <nav>
+      <a href="https://rakeshmalik91.github.io/">← All Projects</a>
+      <a href="#about">About the Blog</a>
+      <a href="#journal">Inside</a>
+      <a href="#read">Read &amp; Follow</a>
+      <a href="https://telebirding.info/" target="_blank" rel="noopener noreferrer">telebirding.info ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">Bird Watching &amp; Photography Blog · Indian Subcontinent</div>
+      <h1>A Visual Diary of Indian Birdlife.</h1>
+      <p class="lead">Telebirding is my personal blog and digital field journal documenting bird sightings, photography, videos, and expedition stories from across India.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://telebirding.info/" target="_blank" rel="noopener noreferrer">Read at telebirding.info ↗</a>
+        <a class="btn" href="https://www.instagram.com/rakeshmalik.blog/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a class="btn" href="https://github.com/rakeshmalik91/telebirding" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+      </div>
+      <div class="banner">
+        <img src="assets/social-preview.png" alt="Telebirding — Bird Watching &amp; Photography Blog">
+      </div>
+      <figure class="feature-photo">
+        <img src="https://firebasestorage.googleapis.com/v0/b/telebirding-49623.appspot.com/o/featured-images%2Fforest-wagtail.jpg?alt=media" alt="Forest Wagtail photographed on Telebirding">
+        <figcaption>
+          <span>Forest Wagtail — featured sighting from Telebirding</span>
+          <a href="https://telebirding.info/" target="_blank" rel="noopener noreferrer">Browse full photo catalogue ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section id="about">
+      <h2>About the Blog</h2>
+      <div class="prose">
+        <p>Every birding trip starts with a notebook and a camera—and ends up as a story. Telebirding gathers those field encounters into one browsable journal, from high-altitude passes in Ladakh to forests and wetlands across Uttarakhand, Rajasthan, and beyond.</p>
+        <p>Each entry pairs photographs and videos with date, location, and species notes so you can follow a trip chronologically or jump straight to a species or region.</p>
+      </div>
+    </section>
+
+    <section id="journal">
+      <h2>What You'll Find Inside</h2>
+      <p class="sub">Part photo archive, part travelogue, part personal lifelist.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Sightings Feed</h3>
+          <p>A chronological timeline of bird encounters, complete with high-resolution photographs and sighting details.</p>
+        </div>
+        <div class="card">
+          <h3>Expedition Stories</h3>
+          <p>Long-form trip posts and field videos recounting birding journeys through Ladakh, Uttarakhand, Rajasthan, and more.</p>
+        </div>
+        <div class="card">
+          <h3>Interactive Sighting Map</h3>
+          <p>Explore where each bird was photographed across India and revisit habitats and hotspots on the map.</p>
+        </div>
+        <div class="card">
+          <h3>Species &amp; Trip Filtering</h3>
+          <p>Browse and filter entries by species name, location, date, or photo grade to quickly revisit favorite sightings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="read">
+      <h2>Read Telebirding</h2>
+      <p class="sub">Open the live blog in your browser, or browse the archive on your phone.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Live Blog</h3>
+          <p><a href="https://telebirding.info/" target="_blank" rel="noopener noreferrer">telebirding.info ↗</a> (Primary)<br>Mirrors: <a href="https://telebirding-49623.web.app" target="_blank" rel="noopener noreferrer">Firebase ↗</a> · <a href="https://telebirding.netlify.app" target="_blank" rel="noopener noreferrer">Netlify ↗</a></p>
+        </div>
+        <div class="card">
+          <h3>Android Reader</h3>
+          <p>Carry the bird catalogue on the go with the <a href="https://play.google.com/store/apps/details?id=com.rakeshmalik.telebirding" target="_blank" rel="noopener noreferrer">Google Play app ↗</a> or the <a href="https://drive.google.com/drive/folders/1UNogisKp3rtcOnigcibAPiNsQB-gZJpD?usp=drive_link" target="_blank" rel="noopener noreferrer">APK archive ↗</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Telebirding · Rakesh Malik's Bird Watching &amp; Photography Blog</span>
+    <span><a href="https://rakeshmalik91.github.io/">rakeshmalik91.github.io</a></span>
+  </footer>
+</div>
+</body>
+</html>

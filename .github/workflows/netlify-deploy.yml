@@ -1,0 +1,80 @@
+name: Deploy to Netlify
+
+# Manual-only deployment of the webapp to Netlify via the Netlify CLI.
+# Nothing deploys automatically: run this workflow from the Actions tab
+# ("Deploy to Netlify" > Run workflow) and pick a target:
+#   production  Deploy and publish to the production site (--prod)
+#   preview     Deploy a draft preview URL without publishing
+#
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   NETLIFY_AUTH_TOKEN  Personal access token from app.netlify.com/user/applications
+#   NETLIFY_SITE_ID     Site ID from the Netlify site's "Site settings > General"
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deploy target
+        required: true
+        default: production
+        type: choice
+        options:
+          - production
+          - preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Netlify (${{ inputs.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Check Netlify secrets
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "::error::Missing NETLIFY_AUTH_TOKEN and/or NETLIFY_SITE_ID repository secrets. See the header of .github/workflows/netlify-deploy.yml for where to find them."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      # --build runs the command from netlify.toml ([build] command +
+      # publish = "webapp"), exactly like a Netlify git-connected build,
+      # so tests/coverage/node_modules are stripped before publishing.
+      # The production target adds --prod to deploy AND publish live.
+      - name: Deploy to Netlify (${{ inputs.target }})
+        id: deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          flags=""
+          if [ "$TARGET" = "production" ]; then
+            flags="--prod"
+          fi
+          output=$(netlify deploy --build $flags --site="$NETLIFY_SITE_ID" --auth="$NETLIFY_AUTH_TOKEN" 2>&1)
+          echo "$output"
+          url=$(echo "$output" | grep -oE 'https://[a-zA-Z0-9.-]+\.netlify\.app' | head -n 1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "### Netlify deploy ($TARGET)" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
